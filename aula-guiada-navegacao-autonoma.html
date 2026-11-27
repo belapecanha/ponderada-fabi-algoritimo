@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Navegação Autônoma — Aula Guiada</title>
+<style>
+:root{--ink:#233548;--muted:#5e7081;--line:#d7e1e5;--blue:#276581;--pale:#eaf3f6;--cream:#f9f4e9}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:#f5f5f1;font:17px/1.8 system-ui,Segoe UI,sans-serif}.cover{background:linear-gradient(120deg,#153448,#326e8a);color:#fff;padding:64px 6vw}.cover>div{max-width:1100px;margin:auto}.over{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:#c4e3ed}.cover h1{font:700 clamp(43px,5.4vw,70px)/1.11 Georgia,serif;margin:12px 0}.cover p{font-size:20px;max-width:720px;color:#e0edf2}.layout{display:grid;grid-template-columns:220px minmax(0,820px);justify-content:center;gap:44px;padding:32px 22px 90px}aside{position:sticky;top:15px;align-self:start;max-height:95vh;overflow:auto}aside a{display:block;padding:8px 9px;border-left:2px solid transparent;text-decoration:none;font-size:13px;color:#5a7080}aside a:hover{border-color:var(--blue);color:var(--blue)}aside strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.1em}section{margin:0 0 66px;scroll-margin-top:28px}h2{font:700 37px/1.2 Georgia,serif;letter-spacing:-.025em;margin:7px 0 20px}h3{font-size:23px;margin:35px 0 11px;line-height:1.4}h4{margin:25px 0 7px;font-size:17px;color:#285f7b}p{margin:11px 0 18px}.stage{font-size:12px;font-weight:800;color:var(--blue);letter-spacing:.11em;text-transform:uppercase}.lead{font-size:20px;color:#4e6272}.question{font:italic 23px/1.5 Georgia,serif;border-left:4px solid var(--blue);padding:16px 24px;background:#eaf2f4;margin:26px 0}.idea{border-left:4px solid #40829c;background:var(--pale);padding:16px 22px;margin:23px 0}.warning{border-color:#ac7744;background:#f9f0e3}.steps{border-left:2px solid #c9dbe2;margin:24px 0;padding-left:23px}.steps li{margin:15px 0;padding-left:3px}ul{padding-left:24px}li{margin:8px 0}.eq{border:1px solid #d1dfe3;background:#eaf1f3;border-radius:9px;padding:20px;margin:22px 0;text-align:center;font:20px/1.7 Georgia,serif;overflow:auto}.ex{background:#fff;border:1px solid var(--line);padding:22px;border-radius:12px;margin:24px 0}.ex h4{margin-top:0}.flow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:24px 0}.node{background:#fff;border:2px solid #a4c6d2;border-radius:11px;padding:14px 16px;text-align:center;font-weight:650}.arr{font-size:25px;color:#6e9fb1}details{border:1px solid var(--line);background:#fff;border-radius:9px;margin:14px 0}summary{font-weight:700;cursor:pointer;padding:13px 16px;color:var(--blue)}details>div{padding:0 17px 18px}table{width:100%;border-collapse:collapse;background:white;font-size:14px;margin:22px 0}td,th{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#e8f0f3}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}.tools input{flex:1;min-width:165px}button,input,select{font:inherit;padding:9px 13px;border:1px solid #b9cdd5;border-radius:8px;color:#285d78;background:white}button{cursor:pointer}button:hover{background:#e7f3f7}.check{float:right;font-size:12px;color:#29795f}.check[aria-pressed=true]{background:#ddf3e7}.bar{height:7px;background:#dae5e8;margin:15px 0 6px;border-radius:9px}.bar div{height:100%;width:0;border-radius:9px;background:#3e9473}.quiz{border:1px solid var(--line);background:white;border-radius:12px;padding:18px;margin:16px 0}.quiz button{display:block;width:100%;text-align:left;margin:8px 0}.correct{background:#d8f2e5!important}.wrong{background:#ffe5e3!important}.flash{background:#e8f2f5;padding:20px;border-radius:12px}.flash .face{background:#fff;padding:24px;border-radius:9px;min-height:108px}.hide{display:none!important}.foot{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:18px}.sheet{font-size:15px}
+.tree,.tree ul{list-style:none;padding-left:0;margin:14px 0}.tree ul{margin:6px 0 6px 10px;padding-left:20px;border-left:2px solid #c9dbe2}.tree li{position:relative;margin:9px 0;padding-left:16px}.tree li::before{content:"";position:absolute;left:0;top:.85em;width:9px;height:9px;border-radius:50%;background:#6e9fb1}.tree ul li::before{width:7px;height:7px;background:#a4c6d2}.rel{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7a5a2e;background:var(--cream);border:1px solid #e6d6b8;border-radius:5px;padding:0 6px;margin-right:6px;vertical-align:1px}details.branch{background:transparent;border:0;border-left:2px dashed #c9dbe2;border-radius:0;margin:6px 0}details.branch>summary{padding:4px 10px;font-size:15px}details.branch>div{padding:0 0 4px 10px}pre{background:#1e2b36;color:#e6eef2;padding:16px;border-radius:9px;overflow:auto;font-size:14px;line-height:1.6}code{font-size:.92em}p code,li code,td code{background:#eef2f3;padding:1px 5px;border-radius:4px}
+.lab{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin:24px 0}.lab h4{margin-top:0}.lab svg,.lab canvas{width:100%;height:auto;display:block}.lab canvas{max-width:580px;margin:auto;border:1px solid var(--line)}.lab .ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}.lab input[type=range]{flex:1;min-width:160px;padding:0}.lab .readout{font:15px/1.6 Georgia,serif;background:var(--pale);border-radius:8px;padding:10px 14px}.lab-static{display:none}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted);margin:8px 0}.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c);border:1px solid #9fb2ba}
+.status td:first-child{white-space:nowrap}.ok{color:#29795f;font-weight:700}.no{color:#a2412f;font-weight:700}
+body.paper{background:white}body.paper aside,body.paper .tools,body.paper .check,body.paper .quiz,body.paper .flash{display:none}body.paper .cover{background:white;color:var(--ink);padding:25px 6vw;border-bottom:1px solid var(--line)}body.paper .cover p{color:var(--muted)}body.paper .layout{display:block;max-width:900px;margin:auto}body.paper .ex,body.paper .idea,body.paper .question,body.paper .eq{background:white}body.paper .lab .ctrl,body.paper .lab svg,body.paper .lab canvas,body.paper .lab .readout,body.paper .lab .legend{display:none}body.paper .lab-static{display:block}@media(max-width:920px){.layout{display:block;padding:25px 16px}aside{position:static;max-height:none;display:flex;flex-wrap:wrap;margin-bottom:30px}aside strong{width:100%}aside a{padding:5px 7px}h2{font-size:31px}.cover{padding:40px 22px}}@media print{.cover{background:#fff;color:#111;padding:20px}.cover p{color:#444}.layout{display:block;padding:0}aside,.tools,.check,.quiz,.flash,.lab .ctrl,.lab svg,.lab canvas,.lab .readout,.lab .legend{display:none!important}.lab-static{display:block!important}section{break-inside:avoid-page}.eq,.idea{print-color-adjust:exact}}
+</style></head><body>
+<header class="cover"><div><div class="over">Inteli · Módulo 7 · Computação · Atividade ponderada · Aula guiada</div><h1>Navegação autônoma,<br>entendida de verdade</h1><p>Partimos do zero (o que é ROS, o que é um grafo) e chegamos a um robô que acha a rota ótima num labirinto, primeiro com o mapa e depois descobrindo o mapa sozinho.</p><div class="over">Diagnóstico do seu PC · Grafos e busca · Parte 1 · Parte 2 · Entrega · Revisão para a prova</div></div></header>
+<div class="layout"><aside><strong>Nossa linha de raciocínio</strong>
+<a href="#visao">00 · O que a ponderada pede?</a>
+<a href="#ros">01 · O que é o ROS 2?</a>
+<a href="#ambiente">02 · O que falta no seu PC?</a>
+<a href="#simulador">03 · Como o simulador conversa?</a>
+<a href="#grafo">04 · Por que um labirinto é um grafo?</a>
+<a href="#bfs">05 · Como achar o caminho mais curto?</a>
+<a href="#astar">06 · E Dijkstra e A*?</a>
+<a href="#parte1">07 · Parte 1: como usar o mapa?</a>
+<a href="#parte2">08 · Parte 2: como mapear às cegas?</a>
+<a href="#comprovar">09 · Como provar que o mapa basta?</a>
+<a href="#entrega">10 · Como entregar?</a>
+<a href="#integracao">11 · Visão de conjunto e limites</a>
+<a href="#revisao">12 · Revisão</a>
+<a href="#sheet">13 · Cheat sheet</a>
+<div class="bar"><div id="bar"></div></div><small id="count"></small></aside><main>
+<div class="tools"><input id="search" placeholder="Buscar dentro da aula…"><button id="expand">Abrir explicações extras</button><button id="paper">Modo caderno</button><button onclick="window.print()">Imprimir / PDF</button></div>
+
+<!-- ============ VISÃO ============ -->
+<section id="visao"><button class="check" data-done="visao">✓ Estudei</button><div class="stage">Visão geral</div><h2>O que a ponderada pede, e até quando?</h2>
+<p class="lead">Um robô azul está preso num labirinto quadriculado. Ele precisa chegar à célula vermelha pelo caminho mais curto. Primeiro ele recebe a planta do labirinto. Depois, recebe só os "olhos" e precisa desenhar a planta sozinho.</p>
+<div class="idea warning"><strong>Atenção ao prazo:</strong> o PDF diz <strong>prazo de entrega 27/11</strong>, que é <strong>hoje</strong>. A entrega é só o <strong>link de um repositório</strong> (GitHub) com as partes 1 e 2, público ou compartilhado com a professora. Se o tempo estiver curto, priorize nesta ordem: ambiente funcionando (etapa 2) → Parte 1 (etapa 7) → Parte 2 (etapas 8 e 9) → README (etapa 10).</div>
+<h3>O enunciado, organizado como árvore</h3>
+<ul class="tree">
+  <li><strong>Desafio de navegação autônoma:</strong> aplicar algoritmos de grafos (vistos em aula) a um problema de busca num labirinto.
+    <ul>
+      <li><span class="rel">parte de</span><strong>Parte 1, navegação com mapa:</strong> você pede o mapa inteiro ao simulador e calcula a <em>rota otimizada</em> (a mais curta) até o alvo. Depois move o robô por ela.</li>
+      <li><span class="rel">parte de</span><strong>Parte 2, mapeamento:</strong> sem pedir o mapa, o robô anda pelo labirinto usando os sensores e vai construindo o próprio mapa.
+        <ul><li><span class="rel">exigência</span><strong>Comprovação:</strong> mostrar que o mapa construído é suficiente para reproduzir a rota da Parte 1 (mesmo comprimento ótimo).</li></ul>
+      </li>
+      <li><span class="rel">ferramenta</span><strong>Simulador:</strong> um pacote ROS 2 (repositório <code>rmnicola/culling_games</code>) com uma janela pygame. Grid de células iguais: <strong>azul</strong> = robô, <strong>vermelho</strong> = alvo, <strong>branco</strong> = livre, <strong>preto</strong> = parede.</li>
+      <li><span class="rel">avaliação</span><strong>Nota:</strong> 50% entrega das partes 1 e 2 · 50% prova escrita em sala (sobre o conteúdo de grafos e busca; por isso esta apostila também cobre a teoria).</li>
+    </ul>
+  </li>
+</ul>
+<h3>Mapa do percurso desta apostila</h3>
+<div class="flow"><div class="node">ROS 2<br><small>como os programas conversam</small></div><div class="arr">→</div><div class="node">Seu PC<br><small>instalar e rodar</small></div><div class="arr">→</div><div class="node">Simulador<br><small>serviços e sensores</small></div><div class="arr">→</div><div class="node">Grafo<br><small>labirinto como vértices e arestas</small></div><div class="arr">→</div><div class="node">BFS / A*<br><small>menor caminho</small></div><div class="arr">→</div><div class="node">Parte 1<br><small>com mapa</small></div><div class="arr">→</div><div class="node">Parte 2<br><small>explorar + mapear</small></div><div class="arr">→</div><div class="node">Prova + entrega</div></div>
+<p>Cada etapa responde a uma pergunta e deixa a próxima no ar. A primeira: o simulador "é um pacote ROS", mas o que isso quer dizer?</p>
+<div class="question">Antes de qualquer algoritmo: como o seu programa vai sequer <em>falar</em> com o robô?</div>
+</section>
+
+<!-- ============ ROS ============ -->
+<section id="ros"><button class="check" data-done="ros">✓ Estudei</button><div class="stage">Etapa 1 · Fundamentos de ROS 2</div><h2>O que é o ROS 2 e por que ele está aqui?</h2>
+<p class="lead">ROS 2 (Robot Operating System) não é um sistema operacional. É um conjunto de bibliotecas e ferramentas para que vários programas de um robô troquem mensagens entre si de forma padronizada.</p>
+<p>Imagine o robô real: um programa lê a câmera, outro controla os motores e outro planeja a rota. O ROS é o "correio" entre eles. Na ponderada, o simulador é um desses programas e o <strong>seu código será outro</strong>. Os dois conversam pelo ROS.</p>
+<ul class="tree">
+  <li><strong>Nó (node):</strong> um programa em execução que participa do ROS. O simulador cria o nó <code>Culling_Games</code>. Você vai criar o seu (ex.: <code>navegador</code>).</li>
+  <li><strong>Formas de conversa entre nós:</strong>
+    <ul>
+      <li><span class="rel">tipo de</span><strong>Tópico (topic):</strong> canal de <em>transmissão contínua</em>. Um nó <em>publica</em> mensagens e quem quiser <em>assina</em> (subscribe). Não há resposta. Ex.: <code>/culling_games/robot_sensors</code>, onde o simulador publica a cada 10 ms o que há ao redor do robô.</li>
+      <li><span class="rel">tipo de</span><strong>Serviço (service):</strong> conversa de <em>pergunta e resposta</em>. O cliente envia um <em>request</em> e espera um <em>response</em>. Ex.: <code>/move_command</code> ("ande para cima" → "consegui? onde estou agora?").</li>
+      <li><span class="rel">diferença</span><strong>Tópico × serviço:</strong> tópico = rádio ligado (fluxo, ninguém confirma nada). Serviço = ligação telefônica (uma pergunta, uma resposta).</li>
+    </ul>
+  </li>
+  <li><strong>Interface (tipo de mensagem):</strong> o "formulário" que define os campos. Arquivos <code>.msg</code> (tópicos) e <code>.srv</code> (serviços, com request e response separados por <code>---</code>). O pacote <code>cg_interfaces</code> define os do simulador.</li>
+  <li><strong>Pacote (package):</strong> a unidade de organização de código no ROS. O repositório tem 3: <code>cg</code> (o jogo), <code>cg_interfaces</code> (os formulários) e <code>cg_teleop</code> (controle pelo teclado). Você criará um 4º com a sua solução.</li>
+  <li><strong>Workspace:</strong> a pasta que contém <code>src/</code> com os pacotes.
+    <ul>
+      <li><span class="rel">ferramenta</span><strong><code>colcon build</code>:</strong> compila todos os pacotes do workspace e gera as pastas <code>build/</code>, <code>install/</code> e <code>log/</code>.</li>
+      <li><span class="rel">ferramenta</span><strong><code>source</code>:</strong> carrega no terminal as variáveis de ambiente para que o comando <code>ros2</code> encontre os pacotes. Há dois níveis: o ROS instalado (<code>source /opt/ros/lyrical/setup.bash</code>) e o seu workspace (<code>source install/setup.bash</code>). <strong>Vale só para aquele terminal</strong>: cada terminal novo precisa de source de novo.</li>
+      <li><span class="rel">ferramenta</span><strong><code>ros2 run pacote executavel</code>:</strong> inicia um nó.</li>
+    </ul>
+  </li>
+  <li><strong>rclpy:</strong> a biblioteca Python do ROS 2. É com ela que o seu código cria nó, cliente de serviço e assinatura de tópico.</li>
+</ul>
+<div class="idea"><strong>Distribuição:</strong> cada versão do ROS 2 tem um nome (Humble, Jazzy, …). No seu computador está instalada a <strong>Lyrical</strong>, a distribuição feita para o Ubuntu 26.04, que é o seu sistema. Por isso os comandos usam <code>/opt/ros/lyrical</code>.</div>
+<div class="question">Sabendo o que precisa existir (ROS, colcon, Python com pygame), o que de fato está faltando na sua máquina?</div>
+</section>
+
+<!-- ============ AMBIENTE ============ -->
+<section id="ambiente"><button class="check" data-done="ambiente">✓ Estudei</button><div class="stage">Etapa 2 · Diagnóstico e instalação</div><h2>O que falta no seu computador?</h2>
+<p class="lead">Verifiquei o seu PC (Ubuntu 26.04.1, Python 3.14, 12 núcleos, 22 GB de RAM, 159 GB livres). O ROS 2 já está instalado, mas faltam quatro peças para compilar e rodar o simulador.</p>
+<table class="status"><tr><th>Item</th><th>Situação</th><th>Por que precisa</th></tr>
+<tr><td>ROS 2 Lyrical (<code>ros-lyrical-desktop</code>)</td><td class="ok">Instalado</td><td>Base de tudo: rclpy, ros2, geradores de interfaces.</td></tr>
+<tr><td><code>source</code> do ROS no <code>~/.bashrc</code></td><td class="no">Falta</td><td>Hoje o comando <code>ros2</code> não existe num terminal novo. Só funciona depois de <code>source /opt/ros/lyrical/setup.bash</code>.</td></tr>
+<tr><td><code>git</code></td><td class="no">Falta</td><td>Clonar o simulador e entregar pelo GitHub.</td></tr>
+<tr><td><code>g++</code> (<code>build-essential</code>)</td><td class="no">Falta</td><td>O pacote <code>cg_interfaces</code> gera e compila código C/C++ a partir dos <code>.msg</code>/<code>.srv</code>. Sem compilador C++, o <code>colcon build</code> falha. (<code>cmake</code> e <code>gcc</code> já existem.)</td></tr>
+<tr><td><code>colcon</code> (vem em <code>ros-dev-tools</code>)</td><td class="no">Falta</td><td>Comando que compila o workspace. O pacote também traz o <code>rosdep</code>.</td></tr>
+<tr><td><code>pygame</code> para o Python 3.14</td><td class="no">Falta</td><td>O simulador desenha a janela com pygame.</td></tr>
+<tr><td>Conta GitHub (+ <code>gh</code>, opcional)</td><td>Não verificado</td><td>Para criar o repositório e fazer push. O <code>gh</code> facilita o login.</td></tr>
+</table>
+<h3>Comandos de instalação (copie na ordem)</h3>
+<ol class="steps">
+<li><strong>Instalar o que falta</strong> (pede sua senha de sudo):
+<pre><code>sudo apt update
+sudo apt install -y git build-essential ros-dev-tools python3-pygame gh</code></pre>
+Use o <code>python3-pygame</code> do apt, e não <code>pip install pygame</code>. O ROS usa o Python do sistema, e o Ubuntu bloqueia o pip global (PEP 668).</li>
+<li><strong>Fazer todo terminal novo já carregar o ROS:</strong>
+<pre><code>echo "source /opt/ros/lyrical/setup.bash" &gt;&gt; ~/.bashrc
+source ~/.bashrc</code></pre></li>
+<li><strong>Conferir:</strong> <code>ros2 --help</code>, <code>colcon --help</code> e <code>python3 -c "import pygame"</code> devem rodar sem erro.</li>
+<li><strong>Baixar e compilar o simulador</strong> (o workspace é a própria raiz do repositório):
+<pre><code>cd ~
+git clone https://github.com/rmnicola/culling_games.git
+cd culling_games
+colcon build
+source install/setup.bash</code></pre></li>
+<li><strong>Rodar e brincar</strong>, cada comando num terminal (em cada um: <code>cd ~/culling_games && source install/setup.bash</code>):
+<pre><code># Terminal 1: o jogo, sempre no mesmo mapa para comparar as partes
+ros2 run cg maze -- --map 1.csv
+# Terminal 2: controlar no teclado (w a s d; r = reinicia; n = mapa novo)
+ros2 run cg_teleop teleop_keyboard
+# Terminal 3: ver os sensores em tempo real
+ros2 topic echo /culling_games/robot_sensors</code></pre></li>
+</ol>
+<details><summary>Se der erro: diagnóstico rápido</summary><div>
+<ul class="tree">
+<li><strong><code>ros2: command not found</code></strong> → faltou o <code>source</code> do ROS naquele terminal.</li>
+<li><strong><code>Package 'cg' not found</code></strong> → faltou <code>source install/setup.bash</code> dentro do workspace, ou o build falhou.</li>
+<li><strong>Build falha em <code>cg_interfaces</code> citando <code>CMAKE_CXX_COMPILER</code></strong> → falta o <code>build-essential</code> (g++).</li>
+<li><strong><code>ModuleNotFoundError: pygame</code></strong> → instale <code>python3-pygame</code> pelo apt.</li>
+<li><strong>Mudou código e nada mudou</strong> → rode <code>colcon build</code> de novo (ou use <code>colcon build --symlink-install</code> uma vez, para pacotes Python refletirem edições sem recompilar).</li>
+</ul></div></details>
+<div class="question">Com o jogo rodando, o que exatamente ele oferece para o seu programa usar?</div>
+</section>
+
+<!-- ============ SIMULADOR ============ -->
+<section id="simulador"><button class="check" data-done="simulador">✓ Estudei</button><div class="stage">Etapa 3 · O simulador por dentro</div><h2>Como o simulador conversa com o seu código?</h2>
+<p class="lead">Li o código do repositório. Tudo o que você precisa cabe em três serviços, um tópico e quatro letras.</p>
+<h3>O labirinto é uma matriz de letras</h3>
+<p>Cada mapa (<code>src/cg/maps/1.csv</code> … <code>10.csv</code>) é um CSV de <strong>29 × 29</strong> células. A borda inteira é parede.</p>
+<table><tr><th>Letra</th><th>Significado</th><th>Cor</th></tr>
+<tr><td><code>b</code></td><td>bloqueado (parede)</td><td>preto/cinza-escuro</td></tr>
+<tr><td><code>f</code></td><td>free (livre)</td><td>branco</td></tr>
+<tr><td><code>r</code></td><td>robot (robô)</td><td>azul</td></tr>
+<tr><td><code>t</code></td><td>target (alvo)</td><td>vermelho</td></tr></table>
+<div class="idea"><strong>Convenção de coordenadas:</strong> a posição é <strong>(linha, coluna)</strong>, contando a partir de 0 no canto superior esquerdo. "Up" diminui a linha e "right" aumenta a coluna. Em todos os 10 mapas o robô começa em (1, 1) e o alvo está em (14, 14), o centro.</div>
+<h3>A interface completa</h3>
+<ul class="tree">
+<li><strong>Serviço <code>/move_command</code></strong> (<code>cg_interfaces/srv/MoveCmd</code>)
+  <ul><li><strong>Request:</strong> <code>direction</code>: <code>'up'</code>, <code>'down'</code>, <code>'left'</code> ou <code>'right'</code>.</li>
+  <li><strong>Response:</strong> <code>success</code> (falso se bateu na parede e não se mexeu), <code>robot_pos</code> [linha, coluna] e <code>target_pos</code> [linha, coluna].</li></ul></li>
+<li><strong>Serviço <code>/get_map</code></strong> (<code>GetMap</code>): request vazio. A response traz <code>occupancy_grid_flattened</code> (lista com as 841 letras, linha após linha) e <code>occupancy_grid_shape</code> = [29, 29]. <span class="rel">usado em</span> Parte 1.</li>
+<li><strong>Serviço <code>/reset</code></strong> (<code>Reset</code>): <code>is_random</code> (bool) e <code>map_name</code>. Com <code>is_random: false</code> e nome vazio, reinicia o <em>mesmo</em> mapa (robô volta ao início).</li>
+<li><strong>Tópico <code>/culling_games/robot_sensors</code></strong> (<code>RobotSensors</code>): 8 textos com a letra de cada vizinho: <code>up, down, left, right, up_left, up_right, down_left, down_right</code>. <span class="rel">usado em</span> Parte 2.
+  <ul><li><span class="rel">detalhe</span><strong>QoS:</strong> é publicado com <code>qos_profile_sensor_data</code> (best effort). Assine com o mesmo perfil, senão pode não chegar nada.</li></ul></li>
+</ul>
+<div class="flow"><div class="node">Seu nó<br><small>navegador</small></div><div class="arr">⇄</div><div class="node">serviços<br><small>/get_map · /move_command · /reset</small></div><div class="arr">⇄</div><div class="node">Nó Culling_Games<br><small>pygame</small></div><div class="arr">→</div><div class="node">tópico<br><small>/robot_sensors</small></div><div class="arr">→</div><div class="node">Seu nó</div></div>
+<h3>Armadilhas que encontrei lendo o código</h3>
+<div class="idea warning"><ol class="steps" style="margin:0">
+<li><strong>Pisar no alvo encerra o jogo.</strong> Depois disso, todo <code>move_command</code> é ignorado (<code>success = False</code>). Na Parte 2, se o robô entrar no alvo no meio da exploração, a exploração morre. Solução: tratar <code>t</code> como "visto, mas não entro" até terminar de mapear.</li>
+<li><strong>O reset não é instantâneo.</strong> O serviço só levanta uma flag. O jogo aplica o reset no próximo quadro do loop. Espere ~0,5 s depois de chamar <code>/reset</code> antes de mover.</li>
+<li><strong>Sensor "velho".</strong> O tópico é publicado a cada 10 ms. Logo depois de mover, a primeira mensagem que chega pode ter sido gerada <em>antes</em> do movimento. Descarte uma mensagem e use a seguinte.</li>
+<li><strong>A resposta do move entrega <code>target_pos</code>.</strong> Mesmo na Parte 2 o robô "fica sabendo" onde está o alvo após o primeiro passo. Isso não é proibido, mas o enunciado pede mapeamento. Use o mapa construído para achar a rota, não esse atalho.</li>
+<li><strong>Tipos numéricos:</strong> <code>robot_pos</code> vem como array de <code>int8</code>. Converta com <code>tuple(int(x) for x in res.robot_pos)</code>.</li>
+</ol></div>
+<div class="question">Temos uma matriz de letras. Que estrutura matemática transforma "achar a rota mais curta" num problema com algoritmo conhecido?</div>
+</section>
+
+<!-- ============ GRAFO ============ -->
+<section id="grafo"><button class="check" data-done="grafo">✓ Estudei</button><div class="stage">Etapa 4 · Modelagem</div><h2>Por que um labirinto é um grafo?</h2>
+<p class="lead">Um grafo é só "coisas" e "ligações entre coisas". Quando enxergamos o labirinto assim, todo o arsenal de algoritmos de grafos fica disponível.</p>
+<ul class="tree">
+<li><strong>Grafo G = (V, E):</strong> um conjunto de <em>vértices</em> V e de <em>arestas</em> E, onde cada aresta liga dois vértices.
+  <ul>
+  <li><span class="rel">no labirinto</span><strong>Vértice:</strong> cada célula livre (<code>f</code>, <code>r</code>, <code>t</code>). Nos mapas 1–10 são 392 vértices.</li>
+  <li><span class="rel">no labirinto</span><strong>Aresta:</strong> liga duas células livres vizinhas em cima, embaixo, à esquerda ou à direita (<em>vizinhança-4</em>), porque o robô só anda nessas 4 direções. Diagonais <strong>não</strong> são arestas, mesmo que o sensor as enxergue.</li>
+  <li><strong>Não direcionado:</strong> se dá para ir de A a B, dá para voltar de B a A.</li>
+  <li><strong>Não ponderado:</strong> todo passo custa 1. "Rota otimizada" = menor número de passos.</li>
+  </ul></li>
+<li><strong>Representações de um grafo</strong> (costuma cair em prova)
+  <ul>
+  <li><span class="rel">tipo de</span><strong>Matriz de adjacência:</strong> tabela V × V com 1 onde há aresta. Ocupa V² (392² ≈ 154 mil posições), quase tudo zero: desperdício.</li>
+  <li><span class="rel">tipo de</span><strong>Lista de adjacência:</strong> para cada vértice, a lista dos seus vizinhos. Ocupa V + E.</li>
+  <li><span class="rel">tipo de</span><strong>Grafo implícito:</strong> não guardamos as arestas. Os vizinhos de (l, c) são calculados na hora: (l−1, c), (l+1, c), (l, c−1), (l, c+1), filtrando as paredes. <strong>É o que usaremos:</strong> o próprio grid é o grafo.</li>
+  </ul></li>
+<li><strong>Caminho:</strong> sequência de vértices em que cada par consecutivo é ligado por aresta. <strong>Comprimento</strong> = número de arestas (passos).</li>
+<li><strong>Ciclo:</strong> caminho que volta ao início sem repetir arestas. Um grafo conexo sem ciclos é uma <strong>árvore</strong>, e numa árvore existe um <em>único</em> caminho entre dois vértices.
+  <ul><li><span class="rel">consequência</span><strong>Nos mapas da ponderada:</strong> contei os ciclos com a fórmula E − V + 1. O mapa 6 tem 0 (é uma árvore: um "labirinto perfeito"), e os outros têm 1 ou 2 ciclos. Por isso existem mapas com <em>mais de um</em> caminho até o alvo, e um algoritmo descuidado pode achar o mais longo.</li></ul></li>
+</ul>
+<div class="ex"><h4>Exemplo pequeno (independente dos slides): o mini-labirinto 7 × 7</h4>
+<pre><code>     col 0 1 2 3 4 5 6
+lin 0    b b b b b b b
+lin 1    b r f f f f b      r = início (1,1)
+lin 2    b f b b b f b
+lin 3    b f b t f f b      t = alvo (3,3)
+lin 4    b f b b b f b
+lin 5    b f f f f f b
+lin 6    b b b b b b b</code></pre>
+<p>Há dois caminhos: por cima, (1,1)→…→(1,5)→(3,5)→(3,3), com <strong>4 + 2 + 2 = 8 passos</strong>, e por baixo, (1,1)→(5,1)→(5,5)→(3,5)→(3,3), com <strong>4 + 4 + 2 + 2 = 12 passos</strong>. Eles formam um ciclo. Vamos usar este exemplo para comparar os algoritmos.</p></div>
+<div class="question">Num grafo onde todo passo custa 1, qual estratégia de busca garante encontrar o caminho de 8, e não o de 12?</div>
+</section>
+
+<!-- ============ BFS ============ -->
+<section id="bfs"><button class="check" data-done="bfs">✓ Estudei</button><div class="stage">Etapa 5 · Algoritmos de busca</div><h2>Como achar o caminho mais curto? BFS (e por que não DFS)</h2>
+<p class="lead">Buscar num grafo é visitar vértices a partir de um ponto de partida. A única diferença entre as buscas clássicas é a <strong>ordem</strong> em que elas escolhem o próximo vértice a examinar. E é essa ordem que decide se o caminho achado é o mais curto.</p>
+<h3>As peças comuns</h3>
+<ul class="steps">
+<li><strong>Fronteira:</strong> vértices já descobertos que ainda não foram examinados.</li>
+<li><strong>Visitados / descobertos:</strong> conjunto que impede de processar o mesmo vértice duas vezes (senão a busca entra em loop nos ciclos).</li>
+<li><strong>Pai (<code>pai[v]</code>):</strong> de onde viemos ao descobrir v. No fim, seguir os pais a partir do alvo reconstrói o caminho, de trás para frente.</li>
+</ul>
+<h3>BFS: busca em largura</h3>
+<ul class="tree">
+<li><strong>Ideia:</strong> examinar os vértices em "ondas" de distância: primeiro todos a 1 passo, depois todos a 2, e assim por diante.
+  <ul><li><span class="rel">implementação</span><strong>Fronteira = fila (FIFO):</strong> quem entra primeiro sai primeiro. Em Python, <code>collections.deque</code> com <code>append</code> e <code>popleft</code>.</li>
+  <li><span class="rel">consequência</span><strong>Garantia de ótimo:</strong> quando o alvo é descoberto pela primeira vez, foi por uma onda de distância d, e nenhuma onda menor o alcançou. Logo, <strong>em grafo não ponderado, a BFS acha o menor caminho</strong>.</li>
+  <li><strong>Custo:</strong> O(V + E): cada vértice entra uma vez na fila e cada aresta é olhada no máximo duas vezes. No grid, E ≤ 2V, então é linear no número de células.</li></ul></li>
+</ul>
+<pre><code>BFS(início, alvo):
+    fila ← [início];  pai[início] ← nada
+    enquanto fila não vazia:
+        atual ← remove o PRIMEIRO da fila
+        se atual = alvo: pare
+        para cada vizinho v livre de atual (cima, baixo, esq, dir):
+            se v ainda não tem pai:      # nunca descoberto
+                pai[v] ← atual
+                coloca v no FIM da fila
+    caminho ← siga pai[] do alvo até o início e inverta</code></pre>
+<h3>DFS: busca em profundidade</h3>
+<ul class="tree">
+<li><strong>Ideia:</strong> seguir um corredor até o fim e só voltar (backtracking) quando não houver mais para onde ir.
+  <ul><li><span class="rel">implementação</span><strong>Fronteira = pilha (LIFO):</strong> o último que entrou sai primeiro (ou recursão).</li>
+  <li><span class="rel">limitação</span><strong>Não garante o ótimo:</strong> acha <em>um</em> caminho, que depende da ordem dos vizinhos.</li>
+  <li><span class="rel">vantagem</span><strong>Combina com robô físico:</strong> a DFS só "pula" para um vizinho ou volta uma casa. A BFS salta entre células distantes, e um robô não se teletransporta. Por isso a DFS reaparece na Parte 2.</li></ul></li>
+</ul>
+<div class="lab" id="lab-mini"><h4>Explore: BFS, DFS e A* no mini-labirinto</h4>
+<p>Escolha o algoritmo e avance passo a passo. Observe: a BFS pinta "ondas" (o número na célula é a distância), e a DFS desce primeiro pela esquerda. A ordem de vizinhos é cima, baixo, esquerda, direita. No fim, compare o comprimento da rota (verde).</p>
+<div class="ctrl"><select id="mini-alg"><option value="bfs">BFS (fila)</option><option value="dfs">DFS (pilha)</option><option value="astar">A* (Manhattan)</option></select><button id="mini-prev">← Voltar</button><button id="mini-next">Próximo passo →</button><button id="mini-end">Até o fim</button><button id="mini-reset">Reiniciar</button></div>
+<svg id="mini-svg" viewBox="0 0 350 350" role="img" aria-label="mini labirinto"></svg>
+<div class="legend"><span style="--c:#7287fd">início</span><span style="--c:#e64553">alvo</span><span style="--c:#ffd27a">examinando agora</span><span style="--c:#cfe6ee">já examinado</span><span style="--c:#fff3dc">na fronteira</span><span style="--c:#8fd1b0">rota final</span></div>
+<div class="readout" id="mini-out"></div>
+<div class="lab-static"><table><tr><th>Algoritmo</th><th>Fronteira</th><th>Células examinadas</th><th>Rota achada</th></tr>
+<tr><td>BFS</td><td>fila</td><td>18</td><td><strong>8 passos</strong> (ótima): right ×4, down ×2, left ×2</td></tr>
+<tr><td>DFS</td><td>pilha</td><td>18</td><td>12 passos (por baixo): não ótima</td></tr>
+<tr><td>A*</td><td>fila de prioridade por f = g + h</td><td>15</td><td><strong>8 passos</strong> (ótima)</td></tr></table></div>
+</div>
+<div class="ex"><h4>BFS à mão no mini-labirinto</h4>
+<p><strong>Primeiro</strong>, as ondas (distância desde (1,1)), conferidas em Python:</p>
+<table><tr><th>Distância</th><th>Células descobertas</th></tr>
+<tr><td>0</td><td>(1,1)</td></tr><tr><td>1</td><td>(2,1), (1,2)</td></tr><tr><td>2</td><td>(3,1), (1,3)</td></tr><tr><td>3</td><td>(4,1), (1,4)</td></tr><tr><td>4</td><td>(5,1), (1,5)</td></tr><tr><td>5</td><td>(5,2), (2,5)</td></tr><tr><td>6</td><td>(5,3), (3,5)</td></tr><tr><td>7</td><td>(5,4), (4,5), (3,4)</td></tr><tr><td>8</td><td>(5,5), <strong>(3,3) = alvo</strong></td></tr></table>
+<p><strong>Segundo</strong>, reconstruímos pelos pais: (3,3) ← (3,4) ← (3,5) ← (2,5) ← (1,5) ← (1,4) ← (1,3) ← (1,2) ← (1,1). Invertendo, temos 9 células, ou seja, <strong>8 passos</strong>.</p>
+<p><strong>Terceiro</strong>, traduzimos cada par de células em direção, comparando (Δlinha, Δcoluna): (0,+1) = right, (+1,0) = down, (0,−1) = left. Resultado: <code>right, right, right, right, down, down, left, left</code>.</p>
+<p><strong>Interpretação:</strong> a DFS, por priorizar "down", desce pela coluna 1 e chega pelo caminho de 12. Ela não está errada (achou <em>um</em> caminho), mas não é o <em>ótimo</em> que a Parte 1 exige.</p></div>
+<details><summary>Pausa para pensar: por que marcar como visitado ao <em>descobrir</em>, e não ao <em>retirar</em> da fila?</summary><div><p>Se marcássemos só ao retirar, o mesmo vértice poderia entrar várias vezes na fila (por vizinhos diferentes) antes de ser processado. O resultado continuaria correto, mas com trabalho repetido. Marcar ao descobrir garante que cada vértice entra na fila exatamente uma vez, o que dá o custo O(V + E).</p></div></details>
+<div class="question">A BFS resolve o caso "todo passo custa 1". E se os passos tivessem custos diferentes, ou se quiséssemos examinar menos células?</div>
+</section>
+
+<!-- ============ A* ============ -->
+<section id="astar"><button class="check" data-done="astar">✓ Estudei</button><div class="stage">Etapa 6 · Aprofundamento para a prova</div><h2>E Dijkstra e A*? Quando são necessários?</h2>
+<p class="lead">Na ponderada a BFS basta. Mas a prova escrita vale 50%, e "algoritmos de grafos para busca" quase sempre inclui Dijkstra e A*. Eles são generalizações da mesma ideia.</p>
+<ul class="tree">
+<li><strong>Dijkstra:</strong> menor caminho em grafo <em>ponderado</em> com pesos ≥ 0.
+  <ul><li><span class="rel">deriva de BFS</span><strong>Mudança:</strong> a fila vira <em>fila de prioridade</em> ordenada por g(v) = custo acumulado desde o início. Sempre examina o vértice de menor custo conhecido.</li>
+  <li><strong>Relaxamento:</strong> se g(atual) + peso(atual, v) &lt; g(v), atualize g(v) e o pai de v.</li>
+  <li><span class="rel">caso particular</span><strong>Pesos todos iguais a 1:</strong> Dijkstra examina na mesma ordem de ondas que a BFS. Por isso, no labirinto, Dijkstra = BFS com custo extra (O((V + E) log V) por causa do heap).</li>
+  <li><span class="rel">limitação</span><strong>Pesos negativos:</strong> Dijkstra falha (para isso existe Bellman-Ford).</li></ul></li>
+<li><strong>A* (A-estrela):</strong> Dijkstra com "bússola".
+  <ul><li><span class="rel">deriva de Dijkstra</span><strong>Prioridade:</strong> f(v) = g(v) + h(v), em que h(v) é uma <em>heurística</em> (estimativa) do custo de v até o alvo.</li>
+  <li><strong>Heurística de Manhattan:</strong> h(l, c) = |l − l<sub>alvo</sub>| + |c − c<sub>alvo</sub>|. É a distância "em quarteirões", ignorando paredes.</li>
+  <li><span class="rel">condição</span><strong>Admissível:</strong> h nunca superestima o custo real. Manhattan é admissível no grid de 4 direções: cada passo muda |Δl| + |Δc| em exatamente 1, então nenhum caminho real é mais curto que h. <strong>Com h admissível, A* devolve o caminho ótimo.</strong></li>
+  <li><span class="rel">consequência</span><strong>Ganho:</strong> examina menos células, porque prefere as que "apontam" para o alvo. No mini-labirinto: 15 contra 18 da BFS, com a mesma rota de 8.</li>
+  <li><span class="rel">limitação</span><strong>Em labirintos tortuosos</strong> (como os da ponderada) a heurística engana muito, já que o caminho real dá voltas, e o ganho é pequeno.</li></ul></li>
+</ul>
+<table><tr><th></th><th>BFS</th><th>DFS</th><th>Dijkstra</th><th>A*</th></tr>
+<tr><td>Fronteira</td><td>fila</td><td>pilha</td><td>prioridade por g</td><td>prioridade por g + h</td></tr>
+<tr><td>Ótimo?</td><td>sim, sem pesos</td><td>não</td><td>sim, pesos ≥ 0</td><td>sim, se h admissível</td></tr>
+<tr><td>Custo</td><td>O(V + E)</td><td>O(V + E)</td><td>O((V + E) log V)</td><td>depende de h; pior caso = Dijkstra</td></tr>
+<tr><td>Uso na ponderada</td><td>Parte 1 e rota final da Parte 2</td><td>exploração da Parte 2</td><td>desnecessário (pesos = 1)</td><td>opcional na Parte 1</td></tr></table>
+<div class="question">Teoria pronta. Como isso vira código ROS que de fato move o robô na Parte 1?</div>
+</section>
+
+<!-- ============ PARTE 1 ============ -->
+<section id="parte1"><button class="check" data-done="parte1">✓ Estudei</button><div class="stage">Etapa 7 · Aplicação</div><h2>Parte 1: como usar o mapa para chegar pelo caminho ótimo?</h2>
+<p class="lead">Com o mapa em mãos, a Parte 1 é uma linha de montagem de quatro estações: pedir o mapa → montar a matriz → BFS → enviar os movimentos.</p>
+<div class="flow"><div class="node">/get_map<br><small>841 letras + [29, 29]</small></div><div class="arr">→</div><div class="node">matriz 29 × 29<br><small>achar r e t</small></div><div class="arr">→</div><div class="node">BFS<br><small>lista de células</small></div><div class="arr">→</div><div class="node">direções<br><small>up/down/left/right</small></div><div class="arr">→</div><div class="node">/move_command<br><small>uma chamada por passo</small></div></div>
+<h3>Criando o seu pacote</h3>
+<pre><code>cd ~/culling_games/src
+ros2 pkg create --build-type ament_python navegacao --dependencies rclpy cg_interfaces
+# crie navegacao/navegacao/comum.py, parte1.py, parte2.py
+# em navegacao/setup.py, dentro de entry_points/'console_scripts':
+#     'parte1 = navegacao.parte1:main',
+#     'parte2 = navegacao.parte2:main',
+cd ~/culling_games && colcon build && source install/setup.bash</code></pre>
+<h3>Código comum às duas partes (<code>comum.py</code>)</h3>
+<p>O esqueleto abaixo segue a interface que li no repositório. As funções de algoritmo (<code>bfs</code>, <code>para_direcoes</code>) eu testei em Python puro. A parte ROS não pude executar no seu PC porque o colcon e o g++ ainda não estão instalados. Teste depois da etapa 2.</p>
+<pre><code>from collections import deque
+import time
+import rclpy
+from rclpy.node import Node
+from rclpy.qos import qos_profile_sensor_data
+from cg_interfaces.srv import MoveCmd, GetMap, Reset
+from cg_interfaces.msg import RobotSensors
+
+DIRS = {'up': (-1, 0), 'down': (1, 0), 'left': (0, -1), 'right': (0, 1)}
+INV = {v: k for k, v in DIRS.items()}          # (dl, dc) -&gt; nome
+
+
+def bfs(celula, inicio, alvo):
+    """celula(pos) devolve a letra da posição; '?' = desconhecida."""
+    pai = {inicio: None}
+    fila = deque([inicio])
+    while fila:
+        atual = fila.popleft()
+        if atual == alvo:
+            break
+        for dl, dc in DIRS.values():
+            viz = (atual[0] + dl, atual[1] + dc)
+            if viz not in pai and celula(viz) not in ('b', '?'):
+                pai[viz] = atual
+                fila.append(viz)
+    if alvo not in pai:
+        return None                              # não há caminho conhecido
+    caminho = [alvo]
+    while pai[caminho[-1]] is not None:
+        caminho.append(pai[caminho[-1]])
+    return caminho[::-1]
+
+
+def para_direcoes(caminho):
+    return [INV[(b[0] - a[0], b[1] - a[1])] for a, b in zip(caminho, caminho[1:])]
+
+
+class Navegador(Node):
+    def __init__(self):
+        super().__init__('navegador')
+        self.move_cli = self.create_client(MoveCmd, '/move_command')
+        self.map_cli = self.create_client(GetMap, '/get_map')
+        self.reset_cli = self.create_client(Reset, '/reset')
+        for c in (self.move_cli, self.map_cli, self.reset_cli):
+            c.wait_for_service()
+        self.sensores = None
+        self.create_subscription(RobotSensors, '/culling_games/robot_sensors',
+                                 self._ao_receber, qos_profile_sensor_data)
+
+    def _ao_receber(self, msg):
+        self.sensores = msg
+
+    def chamar(self, cliente, req):
+        fut = cliente.call_async(req)
+        rclpy.spin_until_future_complete(self, fut)
+        return fut.result()
+
+    def pegar_mapa(self):
+        res = self.chamar(self.map_cli, GetMap.Request())
+        h, w = int(res.occupancy_grid_shape[0]), int(res.occupancy_grid_shape[1])
+        letras = list(res.occupancy_grid_flattened)
+        return [letras[i * w:(i + 1) * w] for i in range(h)]
+
+    def mover(self, direcao):
+        res = self.chamar(self.move_cli, MoveCmd.Request(direction=direcao))
+        return res.success, tuple(int(x) for x in res.robot_pos)
+
+    def resetar(self):
+        self.chamar(self.reset_cli, Reset.Request(is_random=False, map_name=''))
+        time.sleep(0.5)                          # o jogo aplica o reset no próximo quadro
+
+    def sensores_frescos(self, descartar=1):
+        for _ in range(descartar + 1):           # joga fora a(s) mensagem(ns) antiga(s)
+            self.sensores = None
+            while self.sensores is None:
+                rclpy.spin_once(self, timeout_sec=0.1)
+        return self.sensores</code></pre>
+<h3><code>parte1.py</code></h3>
+<pre><code>import rclpy
+from .comum import Navegador, bfs, para_direcoes
+
+
+def achar(grid, letra):
+    for l, linha in enumerate(grid):
+        for c, x in enumerate(linha):
+            if x == letra:
+                return (l, c)
+
+
+def main():
+    rclpy.init()
+    nav = Navegador()
+    nav.resetar()                                # começa do zero
+    grid = nav.pegar_mapa()
+    inicio, alvo = achar(grid, 'r'), achar(grid, 't')
+    caminho = bfs(lambda p: grid[p[0]][p[1]], inicio, alvo)
+    rota = para_direcoes(caminho)
+    nav.get_logger().info(f'Rota ótima: {len(rota)} passos: {rota}')
+    for d in rota:
+        ok, pos = nav.mover(d)
+        if not ok:
+            nav.get_logger().error(f'Falhou ao mover {d} em {pos}')
+            break
+    nav.get_logger().info('Chegou ao alvo!')
+    rclpy.shutdown()</code></pre>
+<details><summary>Por que a busca nunca sai da matriz (índice −1 ou 29)?</summary><div><p>Porque a borda inteira do mapa é parede (<code>b</code>). A BFS nunca entra numa parede, então nunca chega a uma célula da borda e nunca pede um vizinho fora da matriz. Num mapa sem borda, seria preciso checar <code>0 ≤ l &lt; H</code> e <code>0 ≤ c &lt; W</code>.</p></div></details>
+<div class="lab" id="lab-real"><h4>Explore: os mapas reais da ponderada</h4>
+<p>Estes são os 10 mapas do repositório. No modo <strong>Parte 1</strong>, veja a BFS se espalhar a partir de (1,1) até achar o alvo e a rota ótima. Nos modos <strong>Parte 2</strong>, o robô <em>não conhece</em> o mapa (cinza = desconhecido) e o revela com os sensores enquanto anda. Use o controle deslizante ou ▶.</p>
+<div class="ctrl"><select id="real-map"></select><select id="real-mode"><option value="p1">Parte 1 · BFS com mapa</option><option value="p2a">Parte 2 · explorar até existir rota</option><option value="p2b">Parte 2 · exploração completa</option></select><button id="real-play">▶ Animar</button><button id="real-end">Até o fim</button></div>
+<div class="ctrl"><input type="range" id="real-slider" min="0" max="1" value="0" aria-label="passo"></div>
+<canvas id="real-cv" width="580" height="580"></canvas>
+<div class="legend"><span style="--c:#7287fd">robô / início</span><span style="--c:#e64553">alvo</span><span style="--c:#233548">parede</span><span style="--c:#b9c4cb">desconhecido</span><span style="--c:#cfe6ee">examinado / visitado</span><span style="--c:#8fd1b0">rota final</span></div>
+<div class="readout" id="real-out"></div>
+<div class="lab-static"><table><tr><th>Mapa</th><th>Rota ótima (Parte 1)</th><th>Células examinadas pela BFS</th><th>Parte 2 até existir rota: movimentos → rota</th><th>Parte 2 completa: movimentos → rota</th></tr>
+<tr><td>1</td><td>102</td><td>129</td><td>136 → 102</td><td>780 → 102</td></tr>
+<tr><td>2</td><td>102</td><td>128</td><td>136 → 102</td><td>780 → 102</td></tr>
+<tr><td>3</td><td>192</td><td>319</td><td>485 → 192</td><td>780 → 192</td></tr>
+<tr><td>4</td><td>114</td><td>134</td><td>144 → 114</td><td>780 → 114</td></tr>
+<tr><td>5</td><td>204</td><td>379</td><td>405 → 204</td><td>780 → 204</td></tr>
+<tr><td>6</td><td>110</td><td>141</td><td>220 → 110</td><td>780 → 110</td></tr>
+<tr><td>7</td><td>96</td><td>122</td><td>138 → 96</td><td>780 → 96</td></tr>
+<tr><td>8</td><td>164</td><td>283</td><td>406 → 164</td><td>780 → 164</td></tr>
+<tr><td>9</td><td>190</td><td>345</td><td>528 → 190</td><td>780 → 190</td></tr>
+<tr><td>10</td><td>48</td><td>50</td><td>46 → 48</td><td>780 → 48</td></tr></table></div>
+</div>
+<p>Repare no mapa 1: a BFS examina 129 das 392 células livres e acha a rota de <strong>102 passos</strong>. Esse é o número que a Parte 2 terá de reproduzir.</p>
+<div class="question">E se o robô não pudesse pedir o mapa? Como ele descobriria esses 102 passos?</div>
+</section>
+
+<!-- ============ PARTE 2 ============ -->
+<section id="parte2"><button class="check" data-done="parte2">✓ Estudei</button><div class="stage">Etapa 8 · Aplicação avançada</div><h2>Parte 2: como mapear um labirinto às cegas?</h2>
+<p class="lead">Agora o robô só tem os sensores (as 8 células ao redor) e a capacidade de andar. É assim num robô real: ele precisa construir o mapa enquanto se move. É a ideia por trás do SLAM (mapeamento e localização simultâneos), aqui na versão mais simples possível.</p>
+<h3>Três ideias que se encaixam</h3>
+<ul class="tree">
+<li><strong>Mapa de conhecimento:</strong> um dicionário <code>mapa[(l, c)] = letra</code>. Toda posição não anotada é "desconhecida" (<code>'?'</code>).
+  <ul><li><span class="rel">atualização</span><strong>A cada parada:</strong> leia os sensores e anote as 8 vizinhas (<code>up</code> → (l−1, c), <code>up_left</code> → (l−1, c−1), …). A célula onde o robô está vira <code>'f'</code>.</li>
+  <li><span class="rel">detalhe</span><strong>Coordenadas relativas:</strong> você pode começar em (0, 0) sem saber onde está de verdade. As direções da rota não mudam com essa translação, então a comparação com a Parte 1 continua valendo.</li></ul></li>
+<li><strong>Exploração = DFS com o robô físico:</strong>
+  <ul><li><span class="rel">deriva da DFS</span><strong>Regra:</strong> se há um vizinho livre (<code>'f'</code>) e ainda não visitado, ande até ele e empilhe. Se não há, desempilhe e <em>ande de volta</em> uma casa (backtracking físico).</li>
+  <li><span class="rel">por que DFS e não BFS</span><strong>Custo de locomoção:</strong> a DFS só se move entre células vizinhas. Uma BFS faria o robô atravessar o mapa a cada nova célula da fila.</li>
+  <li><span class="rel">consequência</span><strong>Custo exato:</strong> a exploração completa percorre cada corredor ida e volta. São 2(V − 1) movimentos, com V = células alcançáveis. Nos mapas 1–10: V = 391 (392 livres menos o alvo), logo 2 × 390 = <strong>780 movimentos</strong>, conferido na simulação.</li></ul></li>
+<li><strong>Regra de ouro: não pisar no alvo.</strong> Só entre em <code>'f'</code>. O alvo (<code>'t'</code>) aparece nos sensores e é anotado, mas nunca visitado, porque pisar nele encerraria o jogo (etapa 3).
+  <ul><li><span class="rel">consequência</span>Células que só são alcançáveis <em>atravessando</em> o alvo ficam sem explorar. Isso não importa: elas nunca fazem parte do caminho mais curto <em>até</em> o alvo.</li></ul></li>
+</ul>
+<h3>Quando parar de explorar?</h3>
+<ul class="tree">
+<li><strong>Opção A: até existir rota no mapa conhecido.</strong> Depois de cada passo, se o alvo já foi visto, rode a BFS no mapa conhecido. Se ela achar caminho, pare.
+  <ul><li><span class="rel">armadilha</span><strong>"Ver" o alvo não basta:</strong> o sensor enxerga diagonais. No mapa 3, o robô vê o alvo na diagonal com uma parede no meio, e a BFS no mapa conhecido ainda não tem caminho. Por isso o critério é "a BFS acha rota", não "o alvo apareceu".</li>
+  <li><span class="rel">limitação</span><strong>Não garante o ótimo em mapas com ciclos.</strong> Pode existir um atalho numa região ainda desconhecida. Nos 10 mapas deu certo (rota igual à ótima), mas isso é sorte do mapa, não garantia.</li></ul></li>
+<li><strong>Opção B: exploração completa (recomendada para a entrega).</strong> Explore até a pilha esvaziar. Com o mapa inteiro conhecido, a BFS no mapa construído é <em>garantidamente</em> ótima. Custa mais movimentos (780 contra 136 no mapa 1), mas a prova exigida pelo enunciado fica irrefutável.</li>
+</ul>
+<h3><code>parte2.py</code></h3>
+<pre><code>import csv
+import rclpy
+from .comum import Navegador, DIRS, INV, bfs, para_direcoes
+
+VIZ8 = {'up': (-1, 0), 'down': (1, 0), 'left': (0, -1), 'right': (0, 1),
+        'up_left': (-1, -1), 'up_right': (-1, 1),
+        'down_left': (1, -1), 'down_right': (1, 1)}
+
+
+def sentir(nav, mapa, pos):
+    s = nav.sensores_frescos()
+    for nome, (dl, dc) in VIZ8.items():
+        mapa[(pos[0] + dl, pos[1] + dc)] = getattr(s, nome)
+    mapa[pos] = 'f'
+
+
+def explorar(nav):
+    mapa, inicio = {}, (0, 0)                    # coordenadas relativas
+    sentir(nav, mapa, inicio)
+    visitados, pilha, movs = {inicio}, [inicio], 0
+    while pilha:
+        atual = pilha[-1]
+        prox = None
+        for nome, (dl, dc) in DIRS.items():
+            viz = (atual[0] + dl, atual[1] + dc)
+            if mapa.get(viz) == 'f' and viz not in visitados:   # nunca 't'
+                prox = (nome, viz)
+                break
+        if prox:
+            nav.mover(prox[0]); movs += 1
+            visitados.add(prox[1]); pilha.append(prox[1])
+            sentir(nav, mapa, prox[1])
+        else:
+            pilha.pop()
+            if pilha:                            # volta fisicamente uma casa
+                anterior = pilha[-1]
+                nav.mover(INV[(anterior[0] - atual[0], anterior[1] - atual[1])])
+                movs += 1
+    return mapa, inicio, movs
+
+
+def salvar_csv(mapa, arquivo):
+    ls = [p[0] for p in mapa]; cs = [p[1] for p in mapa]
+    with open(arquivo, 'w', newline='') as f:
+        csv.writer(f).writerows(
+            [[mapa.get((l, c), '?') for c in range(min(cs), max(cs) + 1)]
+             for l in range(min(ls), max(ls) + 1)])
+
+
+def main():
+    rclpy.init()
+    nav = Navegador()
+    nav.resetar()
+    mapa, inicio, movs = explorar(nav)
+    alvo = next(p for p, x in mapa.items() if x == 't')
+    rota = para_direcoes(bfs(lambda p: mapa.get(p, '?'), inicio, alvo))
+    salvar_csv(mapa, 'mapa_explorado.csv')
+    nav.get_logger().info(f'Exploração: {movs} movimentos. '
+                          f'Rota no mapa construído: {len(rota)} passos: {rota}')
+    nav.resetar()                                # robô volta ao início
+    for d in rota:                               # reproduz a rota de verdade
+        nav.mover(d)
+    nav.get_logger().info('Rota reproduzida a partir do mapa construído!')
+    rclpy.shutdown()</code></pre>
+<details><summary>Alternativa sem sensores: "tatear" as paredes</summary><div><p>Também dá para mapear só com o <code>move_command</code>. Tente andar: se <code>success</code> for falso, há parede. É mais lento (cada parede custa uma chamada) e não enxerga diagonais, mas elimina o problema da mensagem de sensor atrasada. Os sensores são o caminho pretendido pelo simulador.</p></div></details>
+<div class="idea">Volte ao interativo "mapas reais" (etapa 7) e escolha <strong>Parte 2 · exploração completa</strong>. Você verá o cinza sumir corredor a corredor, o robô voltando dos becos sem saída e, no fim, a rota verde com o mesmo número de passos da Parte 1.</div>
+<div class="question">O robô terminou com um mapa próprio. Como transformar isso em prova de que o mapa é suficiente?</div>
+</section>
+
+<!-- ============ COMPROVAR ============ -->
+<section id="comprovar"><button class="check" data-done="comprovar">✓ Estudei</button><div class="stage">Etapa 9 · Validação</div><h2>Como provar que o mapa construído basta?</h2>
+<p class="lead">"Comprovar" é mostrar uma evidência que qualquer pessoa possa conferir. Proponho três camadas, da mais simples à mais forte.</p>
+<ol class="steps">
+<li><strong>Mesmo comprimento:</strong> a BFS no mapa construído dá o mesmo número de passos que a Parte 1 (mapa 1: 102 = 102). Como a BFS é ótima nos dois mapas, comprimentos iguais significam que o mapa explorado contém um caminho ótimo.</li>
+<li><strong>Mesma sequência de direções:</strong> compare as listas <code>rota</code> das duas partes. Em mapas sem rota alternativa de mesmo tamanho elas são idênticas. Se diferirem com o mesmo tamanho, as duas são ótimas (empate), e o comprimento é o critério que vale.</li>
+<li><strong>Reprodução física:</strong> depois do <code>/reset</code>, execute a rota calculada no mapa construído e mostre o robô chegando ao alvo (o jogo exibe a imagem de vitória). Isso prova que a rota funciona de verdade, não só no papel.</li>
+</ol>
+<div class="ex"><h4>Como registrar a evidência no repositório</h4>
+<ul class="tree"><li><strong>Logs:</strong> copie para o README a saída dos dois programas ("Rota ótima: 102 passos" / "Rota no mapa construído: 102 passos").</li>
+<li><strong>Arquivo:</strong> versione o <code>mapa_explorado.csv</code> gerado pela Parte 2 (com <code>?</code> onde o robô nunca enxergou).</li>
+<li><strong>Vídeo ou GIF curto</strong> (recomendado, não exigido): grave a tela das duas execuções. No Ubuntu, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd> inicia e para a gravação.</li>
+<li><strong>Opcional, mais forte:</strong> um script que lê o <code>mapa_explorado.csv</code>, roda a mesma <code>bfs</code> e compara com a rota da Parte 1. É a "prova automatizada".</li></ul></div>
+<div class="question">Código pronto e evidência registrada. O que exatamente vai para o GitHub?</div>
+</section>
+
+<!-- ============ ENTREGA ============ -->
+<section id="entrega"><button class="check" data-done="entrega">✓ Estudei</button><div class="stage">Etapa 10 · Entrega</div><h2>Como entregar sem perder pontos bobos?</h2>
+<p class="lead">A entrega é um link. Se a professora não conseguir abrir ou rodar, o resto não importa.</p>
+<h3>Estrutura sugerida do repositório</h3>
+<pre><code>ponderada-navegacao/            (= o workspace culling_games + seu pacote)
+├── README.md                   ← como rodar + evidências
+├── src/
+│   ├── cg/  cg_interfaces/  cg_teleop/     (do professor, sem mexer)
+│   └── navegacao/
+│       ├── package.xml  setup.py  setup.cfg
+│       └── navegacao/  comum.py  parte1.py  parte2.py
+├── lobotomy_kaisen/            (imagens que o simulador usa)
+└── mapa_explorado.csv          (evidência da Parte 2)</code></pre>
+<p>Manter o workspace inteiro permite que quem clonar rode <code>colcon build</code> e tudo funcione. A licença MIT do simulador permite copiá-lo.</p>
+<h3>Passo a passo do git</h3>
+<pre><code>cd ~/culling_games
+gh auth login                                   # uma vez: login no GitHub pelo navegador
+gh repo create ponderada-navegacao --public --source=. --remote=entrega
+git add src/navegacao README.md mapa_explorado.csv
+git commit -m "Partes 1 e 2: BFS com mapa e exploração DFS com mapeamento"
+git push -u entrega HEAD:main</code></pre>
+<p>O <code>.gitignore</code> do repositório já deve ignorar <code>build/</code>, <code>install/</code> e <code>log/</code>. Confira com <code>git status</code> antes do commit: essas pastas <strong>não</strong> devem subir.</p>
+<h3>Checklist final</h3>
+<ul class="steps">
+<li>☐ <code>colcon build</code> roda limpo num terminal novo.</li>
+<li>☐ <code>ros2 run navegacao parte1</code> leva o robô ao alvo em 102 passos (mapa 1).</li>
+<li>☐ <code>ros2 run navegacao parte2</code> explora, imprime 102 passos e reproduz a rota.</li>
+<li>☐ O README explica: dependências, build, os 3 terminais, o algoritmo de cada parte (BFS / DFS) e a comprovação.</li>
+<li>☐ Repositório <strong>público</strong>. Abra o link numa janela anônima para confirmar.</li>
+<li>☐ Link enviado na plataforma até 27/11.</li>
+</ul>
+<div class="question">Antes da prova, vale dar um passo atrás: como tudo isso se encaixa, e onde essa abordagem deixaria de funcionar?</div>
+</section>
+
+<!-- ============ INTEGRAÇÃO ============ -->
+<section id="integracao"><button class="check" data-done="integracao">✓ Estudei</button><div class="stage">Integração · Limites</div><h2>A visão de conjunto e onde o método falha</h2>
+<ul class="tree">
+<li><strong>A cadeia completa:</strong> problema físico (robô no labirinto) → <span class="rel">modelagem</span> grafo implícito no grid → <span class="rel">algoritmo</span> BFS (ótimo, pesos iguais) → <span class="rel">execução</span> serviços ROS.
+  <ul><li><span class="rel">variação</span><strong>Sem mapa:</strong> DFS física para conhecer o grafo + BFS no grafo conhecido.</li></ul></li>
+<li><strong>Limitações e extensões</strong>
+  <ul>
+  <li><span class="rel">limitação</span><strong>Custos diferentes</strong> (terreno lento, curvas caras) → trocar a BFS por Dijkstra ou A*.</li>
+  <li><span class="rel">limitação</span><strong>Mapas enormes</strong> → a exploração completa de 2(V − 1) movimentos fica cara. Estratégias de <em>fronteira</em> (ir à célula desconhecida mais próxima) e A* guiado reduzem o custo.</li>
+  <li><span class="rel">limitação</span><strong>Ambiente dinâmico</strong> (paredes que mudam) → o mapa envelhece. É preciso replanejar (ex.: D* Lite).</li>
+  <li><span class="rel">limitação</span><strong>Sensores com ruído e posição incerta</strong> (robô real) → aqui o simulador entrega a posição exata. No mundo real é preciso estimar a posição enquanto mapeia: isso é o SLAM de verdade.</li>
+  </ul></li>
+</ul>
+</section>
+
+<!-- ============ REVISÃO ============ -->
+<section id="revisao"><button class="check" data-done="revisao">✓ Estudei</button><div class="stage">Revisão · Verificação da compreensão</div><h2>Você consegue explicar antes de decorar?</h2>
+<h3>Síntese por tema</h3>
+<ul class="tree">
+<li><strong>ROS 2:</strong> nós conversam por tópicos (fluxo, sem resposta) e serviços (pedido → resposta). colcon compila, source ativa (por terminal).</li>
+<li><strong>Modelagem:</strong> célula livre = vértice, vizinhança-4 = aresta, sem pesos. Grafo implícito.</li>
+<li><strong>Busca:</strong> BFS (fila, ótima sem pesos), DFS (pilha, não ótima, boa para exploração física), Dijkstra (prioridade por g, pesos ≥ 0), A* (g + h, ótima com h admissível).</li>
+<li><strong>Parte 1:</strong> get_map → BFS → direções → move_command.</li>
+<li><strong>Parte 2:</strong> sensores → mapa de conhecimento → DFS física sem pisar no alvo → BFS no mapa construído → reset → reproduzir.</li>
+</ul>
+<h3>Erros e confusões frequentes</h3>
+<ul class="tree">
+<li><strong>"DFS acha o menor caminho."</strong> Não. Acha um caminho. No mini-labirinto achou 12 em vez de 8.</li>
+<li><strong>Confundir (x, y) com (linha, coluna).</strong> No simulador é (linha, coluna), e "up" diminui a linha.</li>
+<li><strong>Contar diagonais como arestas</strong> só porque o sensor as vê. O robô não anda na diagonal.</li>
+<li><strong>Pisar no alvo durante a exploração</strong> e travar o jogo.</li>
+<li><strong>Esquecer o <code>source</code></strong> num terminal novo.</li>
+<li><strong>Comprimento do caminho:</strong> 9 células = 8 passos (arestas), não 9.</li>
+</ul>
+<div class="flash"><small id="cardNum"></small><div id="face" class="face"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:13px"><button id="prev">← Anterior</button><button id="flip">Revelar resposta</button><button id="next">Próximo →</button></div></div><div id="quiz"></div></section>
+
+<!-- ============ CHEAT SHEET ============ -->
+<section id="sheet"><button class="check" data-done="sheet">✓ Estudei</button><div class="stage">Revisão antes da prova</div><h2>Cheat sheet: o caminho inteiro em uma página</h2><div class="sheet"><table><tr><th>Item</th><th>Fórmula / significado</th></tr>
+<tr><td>Instalar o que falta</td><td><code>sudo apt install -y git build-essential ros-dev-tools python3-pygame gh</code> + <code>source /opt/ros/lyrical/setup.bash</code> no <code>~/.bashrc</code></td></tr>
+<tr><td>Rodar</td><td><code>colcon build</code> → <code>source install/setup.bash</code> → <code>ros2 run cg maze -- --map 1.csv</code></td></tr>
+<tr><td>Letras do mapa</td><td>b parede · f livre · r robô · t alvo · posição = (linha, coluna)</td></tr>
+<tr><td>Serviços</td><td><code>/get_map</code> (mapa achatado + shape) · <code>/move_command</code> (direction → success, robot_pos, target_pos) · <code>/reset</code></td></tr>
+<tr><td>Tópico</td><td><code>/culling_games/robot_sensors</code>: 8 vizinhos, QoS sensor_data</td></tr>
+<tr><td>Grafo</td><td>G = (V, E). Vértice = célula livre. Aresta = vizinho-4. Ciclos = E − V + 1 (grafo conexo)</td></tr>
+<tr><td>BFS</td><td>fila FIFO · ótima sem pesos · O(V + E)</td></tr>
+<tr><td>DFS</td><td>pilha LIFO · não ótima · exploração física em 2(V − 1) movimentos</td></tr>
+<tr><td>Dijkstra</td><td>prioridade por g · pesos ≥ 0 · O((V + E) log V)</td></tr>
+<tr><td>A*</td><td>f = g + h · Manhattan h = |Δl| + |Δc| · ótima se h admissível</td></tr>
+<tr><td>Caminho → direções</td><td>(−1,0) up · (+1,0) down · (0,−1) left · (0,+1) right</td></tr>
+<tr><td>Números do mapa 1</td><td>392 células livres · BFS examina 129 · rota ótima 102 · exploração completa 780 movimentos</td></tr></table></div>
+<h3>Diferenças que costumam cair</h3><ul>
+<li><strong>Tópico × serviço:</strong> fluxo contínuo sem resposta × pedido com resposta.</li>
+<li><strong>BFS × DFS:</strong> fila e ondas, ótima × pilha e profundidade, não ótima.</li>
+<li><strong>Dijkstra × A*:</strong> só custo acumulado × custo acumulado + estimativa até o alvo.</li>
+<li><strong>Admissível:</strong> a heurística nunca superestima. Isso garante o ótimo no A*.</li>
+<li><strong>Matriz × lista de adjacência:</strong> V² × V + E de memória.</li>
+</ul>
+<p class="foot">Fontes integradas: enunciado "Desafio de navegação autônoma" (atividade ponderada, Módulo 7, Inteli) e o código e README do repositório <code>rmnicola/culling_games</code> (pacotes cg, cg_interfaces, cg_teleop). Todos os números (rotas, células examinadas, movimentos de exploração, ciclos) foram recalculados em Python sobre os mapas 1–10 do repositório. O mini-labirinto 7 × 7 é um exemplo próprio, independente do material. Não houve material de aula (slides) além do enunciado: a teoria de grafos foi escrita a partir do conteúdo padrão da disciplina. Confira com os slides da professora a notação usada em sala. O diagnóstico do computador foi feito em 27/11/2026.</p></section>
+</main></div>
+<script>
+const KEY='aula_navegacao_autonoma_v1';
+const fmt=(x,d=4)=>Number(x).toFixed(d).replace('.',',');
+const ids=[...document.querySelectorAll('section')].map(s=>s.id);const N=ids.length;
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function showProgress(){let n=0;document.querySelectorAll('.check').forEach(b=>{let on=!!saved[b.dataset.done];b.textContent=on?'✓ Concluído':'✓ Estudei';b.setAttribute('aria-pressed',on?'true':'false');if(on)n++});document.getElementById('bar').style.width=(n/N*100)+'%';document.getElementById('count').textContent=n+'/'+N+' etapas estudadas'}
+document.querySelectorAll('.check').forEach(b=>b.onclick=()=>{saved[b.dataset.done]=!saved[b.dataset.done];try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}showProgress()});showProgress();
+const setAll=o=>document.querySelectorAll('details').forEach(d=>d.open=o);
+let open=false;document.getElementById('expand').onclick=()=>{open=!open;setAll(open);document.getElementById('expand').textContent=open?'Recolher explicações':'Abrir explicações extras'};
+document.getElementById('paper').onclick=()=>{const on=document.body.classList.toggle('paper');if(on)setAll(true);document.getElementById('paper').textContent=on?'Modo completo':'Modo caderno'};
+window.addEventListener('beforeprint',()=>setAll(true));
+document.getElementById('search').oninput=e=>{let v=e.target.value.trim().toLowerCase();document.querySelectorAll('section').forEach(s=>{let ok=s.textContent.toLowerCase().includes(v);s.classList.toggle('hide',!!v&&!ok);if(v&&ok)s.querySelectorAll('details').forEach(d=>{if(d.textContent.toLowerCase().includes(v))d.open=true})})};
+const cards=[
+['Qual a diferença entre tópico e serviço no ROS 2?','Tópico: fluxo contínuo publicado/assinado, sem resposta (ex.: sensores). Serviço: pedido e resposta (ex.: /move_command devolve success e posição).'],
+['Por que é preciso dar "source" em cada terminal?','O source carrega variáveis de ambiente só naquele terminal. Sem ele, ros2 não acha o ROS nem os pacotes do workspace.'],
+['O que falta instalar no PC para a ponderada?','git, build-essential (g++), ros-dev-tools (colcon) e python3-pygame, além do source do ROS Lyrical no ~/.bashrc.'],
+['No labirinto, o que é vértice e o que é aresta?','Vértice = célula livre. Aresta = ligação entre duas células livres vizinhas em cima/baixo/esquerda/direita (vizinhança-4).'],
+['Por que a BFS acha o caminho mais curto num grafo sem pesos?','Ela examina em ondas de distância crescente (fila FIFO). O alvo é descoberto pela primeira vez na menor onda que o alcança.'],
+['Por que a DFS não garante o caminho mais curto?','Ela segue um ramo até o fim conforme a ordem dos vizinhos. Acha um caminho, não necessariamente o menor (12 contra 8 no mini-labirinto).'],
+['O que é uma heurística admissível?','Uma estimativa h(v) que nunca supera o custo real até o alvo. Com ela, o A* devolve o caminho ótimo. A distância de Manhattan é admissível no grid de 4 direções.'],
+['Qual a diferença entre Dijkstra e A*?','Dijkstra prioriza por g (custo acumulado). A* prioriza por f = g + h, somando uma estimativa até o alvo, e examina menos vértices.'],
+['Por que usar DFS (e não BFS) para explorar na Parte 2?','O robô é físico: a DFS só anda para um vizinho ou volta uma casa. A BFS exigiria cruzar o mapa a cada célula da fila.'],
+['Por que o robô não pode pisar no alvo durante a exploração?','No simulador, chegar ao alvo encerra o jogo e todos os movimentos seguintes são ignorados.'],
+['Quantos movimentos custa a exploração DFS completa?','2(V − 1), com cada corredor percorrido ida e volta. Nos mapas 1–10: 2 × 390 = 780.'],
+['Como comprovar que o mapa da Parte 2 basta?','Rodar a BFS no mapa construído, obter o mesmo comprimento da Parte 1 (102 no mapa 1), dar reset e reproduzir a rota até o alvo.'],
+['Como converter um caminho de células em comandos?','Para cada par consecutivo, (Δlinha, Δcoluna): (−1,0) up, (+1,0) down, (0,−1) left, (0,+1) right.'],
+['Fórmula para contar ciclos num grafo conexo?','E − V + 1. Se der 0, o grafo é uma árvore (há um único caminho entre dois vértices).']];
+let ci=0,revealed=false;function render(){if(!cards.length)return;document.getElementById('cardNum').textContent='Flashcard '+(ci+1)+' de '+cards.length;document.getElementById('face').textContent=cards[ci][revealed?1:0];document.getElementById('flip').textContent=revealed?'Ver pergunta':'Revelar resposta'}
+document.getElementById('prev').onclick=()=>{ci=(ci-1+cards.length)%cards.length;revealed=false;render()};document.getElementById('next').onclick=()=>{ci=(ci+1)%cards.length;revealed=false;render()};document.getElementById('flip').onclick=()=>{revealed=!revealed;render()};render();
+const tests=[
+['Qual estrutura de dados define a BFS?',['Pilha (LIFO)','Fila (FIFO)','Fila de prioridade por g + h','Tabela hash'],1,'A BFS retira sempre o mais antigo da fronteira, por isso as ondas de distância crescente.'],
+['No mini-labirinto, a DFS (ordem cima, baixo, esquerda, direita) encontrou uma rota de:',['8 passos','9 passos','12 passos','18 passos'],2,'Ela desce primeiro pela coluna 1 e contorna por baixo: 4 + 4 + 2 + 2 = 12. A ótima tem 8.'],
+['Para o A* garantir o caminho ótimo, a heurística deve ser:',['Maior que o custo real','Admissível (nunca superestimar)','Sempre zero','Calculada com diagonais'],1,'Admissível garante o ótimo. Com h = 0 o A* vira Dijkstra (também ótimo, mas a pergunta pede a condição geral).'],
+['No grafo do labirinto do simulador, quantos vizinhos no máximo um vértice tem?',['2','4','8','9'],1,'O robô só anda em 4 direções. O sensor vê 8 células, mas diagonais não são arestas.'],
+['O que acontece se o robô pisar no alvo no meio da exploração da Parte 2?',['Nada','O mapa é reiniciado','O jogo é ganho e os próximos move_command são ignorados','O alvo muda de lugar'],2,'O Game.py marca win = True e passa a recusar movimentos.'],
+['Qual comando compila o workspace ROS 2?',['ros2 build','catkin_make','colcon build','pip install .'],2,'colcon build compila; depois, source install/setup.bash.'],
+['Por que o colcon build do simulador falharia hoje no seu PC, mesmo com colcon instalado?',['Falta o Python','Falta o compilador C++ (g++) para gerar cg_interfaces','O mapa é grande demais','Falta internet'],1,'cg_interfaces gera código C/C++ das mensagens. cmake e gcc existem, mas g++ não (instale build-essential).'],
+['Em grafo com todos os pesos iguais a 1, Dijkstra:',['Encontra caminhos piores que a BFS','Examina na mesma ordem de distância que a BFS, com custo extra do heap','Não funciona','Equivale à DFS'],1,'Com pesos unitários, g = distância em passos: mesma ordem de ondas da BFS.'],
+['Um caminho que passa por 9 células tem comprimento:',['9','8','10','Depende do mapa'],1,'O comprimento é o número de arestas (passos) = células − 1.'],
+['Qual critério de parada torna a rota da Parte 2 garantidamente ótima em qualquer mapa?',['Parar ao ver o alvo','Parar quando a BFS no mapa conhecido acha rota','Explorar até a pilha da DFS esvaziar (mapa completo)','Parar após 100 movimentos'],2,'Só com o mapa completo não há atalho escondido em região desconhecida. Os outros critérios podem perder rotas mais curtas em mapas com ciclos.'],
+['Qual é a principal desvantagem da matriz de adjacência para o labirinto?',['Não representa paredes','Ocupa V² de memória, quase tudo zero','Não permite BFS','É lenta para testar uma aresta'],1,'392² ≈ 154 mil posições para cerca de 400 arestas. A lista de adjacência ou o grafo implícito são melhores.']];
+tests.forEach(t=>{let el=document.createElement('div');el.className='quiz';let h=document.createElement('strong');h.textContent=t[0];el.append(h);let bs=[];let msg=document.createElement('div');t[1].forEach((v,j)=>{let b=document.createElement('button');b.textContent='ABCDE'[j]+'. '+v;b.onclick=()=>{bs.forEach((x,k)=>{x.disabled=true;if(k===t[2])x.classList.add('correct');else if(k===j)x.classList.add('wrong')});msg.textContent=(j===t[2]?'Correto. ':'Vamos revisar. ')+t[3]};bs.push(b);el.append(b)});el.append(msg);document.getElementById('quiz').append(el)});
+
+/* ===== algoritmos compartilhados pelos interativos ===== */
+const MV=[[-1,0,'up'],[1,0,'down'],[0,-1,'left'],[0,1,'right']];
+const K=(l,c)=>l+','+c;
+function findCh(g,ch){for(let i=0;i<g.length;i++){const j=g[i].indexOf(ch);if(j>=0)return[i,j]}return null}
+function bfsGrid(get,s,t){const par=new Map([[K(...s),null]]);const q=[s];let qi=0;const order=[];while(qi<q.length){const u=q[qi++];order.push(u);if(u[0]===t[0]&&u[1]===t[1])break;for(const[dl,dc]of MV){const v=[u[0]+dl,u[1]+dc],kv=K(...v);if(par.has(kv))continue;const c=get(v);if(c!=='b'&&c!=='?'&&c!==undefined){par.set(kv,u);q.push(v)}}}
+ if(!par.has(K(...t)))return{order,path:null};const p=[t];while(par.get(K(...p[p.length-1])))p.push(par.get(K(...p[p.length-1])));return{order,path:p.reverse()}}
+function dirsOf(p){const out=[];for(let i=1;i<p.length;i++){const d=[p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]];out.push(MV.find(m=>m[0]===d[0]&&m[1]===d[1])[2])}return out}
+
+/* ===== Lab 1: mini-labirinto ===== */
+(function(){
+const G=["bbbbbbb","brffffb","bfbbbfb","bfbtffb","bfbbbfb","bfffffb","bbbbbbb"];
+const S=[1,1],T=[3,3],free=(v)=>G[v[0]][v[1]]!=='b';
+function traceBFS(){const steps=[];const dist=new Map([[K(...S),0]]),par=new Map([[K(...S),null]]);const q=[S];let qi=0;
+ while(qi<q.length){const u=q[qi++];if(u[0]===T[0]&&u[1]===T[1]){steps.push({cur:u,done:steps.map(x=>x.cur).concat([u]),front:q.slice(qi),lab:new Map(dist),fl:'Fila'});break}
+  for(const[dl,dc]of MV){const v=[u[0]+dl,u[1]+dc];if(free(v)&&!dist.has(K(...v))){dist.set(K(...v),dist.get(K(...u))+1);par.set(K(...v),u);q.push(v)}}
+  steps.push({cur:u,done:steps.map(x=>x.cur).concat([u]),front:q.slice(qi),lab:new Map(dist),fl:'Fila'})}
+ return{steps,par}}
+function traceDFS(){const steps=[];const st=[S],vis=new Set([K(...S)]),par=new Map([[K(...S),null]]),dep=new Map([[K(...S),0]]);const seen=[S];
+ steps.push({cur:S,done:[S],front:st.slice(),lab:new Map(dep),fl:'Pilha',note:'empilha (1,1)'});
+ while(st.length){const u=st[st.length-1];if(u[0]===T[0]&&u[1]===T[1])break;let nx=null;
+  for(const[dl,dc]of MV){const v=[u[0]+dl,u[1]+dc];if(free(v)&&!vis.has(K(...v))){nx=v;break}}
+  if(nx){vis.add(K(...nx));par.set(K(...nx),u);dep.set(K(...nx),dep.get(K(...u))+1);st.push(nx);seen.push(nx);steps.push({cur:nx,done:seen.slice(),front:st.slice(),lab:new Map(dep),fl:'Pilha',note:'empilha ('+nx+')'})}
+  else{st.pop();steps.push({cur:st[st.length-1],done:seen.slice(),front:st.slice(),lab:new Map(dep),fl:'Pilha',note:'beco: desempilha ('+u+')'})}}
+ return{steps,par}}
+function traceA(){const steps=[];const h=v=>Math.abs(v[0]-T[0])+Math.abs(v[1]-T[1]);const g=new Map([[K(...S),0]]),par=new Map([[K(...S),null]]);let cnt=0;let open=[[h(S),0,S]];const closed=new Set(),done=[];
+ while(open.length){open.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const[f,,u]=open.shift();if(closed.has(K(...u)))continue;closed.add(K(...u));done.push(u);
+  if(!(u[0]===T[0]&&u[1]===T[1]))for(const[dl,dc]of MV){const v=[u[0]+dl,u[1]+dc];if(!free(v))continue;const ng=g.get(K(...u))+1;if(ng<(g.has(K(...v))?g.get(K(...v)):1e9)){g.set(K(...v),ng);par.set(K(...v),u);cnt++;open.push([ng+h(v),cnt,v])}}
+  steps.push({cur:u,done:done.slice(),front:open.filter(o=>!closed.has(K(...o[2]))).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(o=>o[2]),lab:new Map(g),fl:'Lista aberta (menor f primeiro)',f:f});
+  if(u[0]===T[0]&&u[1]===T[1])break}
+ return{steps,par}}
+const T3={bfs:traceBFS(),dfs:traceDFS(),astar:traceA()};
+let alg='bfs',k=0;const svg=document.getElementById('mini-svg'),out=document.getElementById('mini-out');
+function pathOf(par){const p=[T];while(par.get(K(...p[p.length-1])))p.push(par.get(K(...p[p.length-1])));return p.reverse()}
+function draw(){const tr=T3[alg],st=tr.steps[k],last=k===tr.steps.length-1;const done=new Set(st.done.map(v=>K(...v))),front=new Set(st.front.map(v=>K(...v)));const path=last?new Set(pathOf(tr.par).map(v=>K(...v))):new Set();let s='';
+ for(let i=0;i<7;i++)for(let j=0;j<7;j++){const kk=K(i,j),c=G[i][j];let fill='#ffffff';if(c==='b')fill='#233548';else if(path.has(kk))fill='#8fd1b0';else if(st.cur[0]===i&&st.cur[1]===j)fill='#ffd27a';else if(done.has(kk))fill='#cfe6ee';else if(front.has(kk))fill='#fff3dc';
+  s+=`<rect x="${j*50}" y="${i*50}" width="50" height="50" fill="${fill}" stroke="#9fb2ba"/>`;
+  if(c==='r')s+=`<rect x="${j*50+6}" y="${i*50+6}" width="38" height="38" rx="6" fill="none" stroke="#7287fd" stroke-width="5"/>`;
+  if(c==='t')s+=`<rect x="${j*50+6}" y="${i*50+6}" width="38" height="38" rx="6" fill="none" stroke="#e64553" stroke-width="5"/>`;
+  if(c!=='b'&&st.lab.has(kk))s+=`<text x="${j*50+25}" y="${i*50+31}" text-anchor="middle" font-size="16" font-family="Georgia" fill="#233548">${st.lab.get(kk)}</text>`;
+  if(front.has(kk)&&c!=='b')s+=`<rect x="${j*50+2}" y="${i*50+2}" width="46" height="46" fill="none" stroke="#d08a2c" stroke-width="2" stroke-dasharray="4 3"/>`}
+ svg.innerHTML=s;
+ const nm={bfs:'BFS',dfs:'DFS',astar:'A*'}[alg];const fr=st.front.map(v=>'('+v+')').join(' ');
+ let txt=`<strong>${nm}</strong> · passo ${k+1} de ${tr.steps.length} · ${alg==='dfs'?st.note:'examinando ('+st.cur+')'+(alg==='astar'?' com f = '+st.f:'')}<br>${st.fl}: ${fr||'vazia'}<br>Número na célula: ${alg==='astar'?'g (custo desde o início)':alg==='bfs'?'distância desde o início':'profundidade na pilha da DFS'}.`;
+ if(last){const p=pathOf(tr.par);txt+=`<br><strong>Fim:</strong> rota de ${p.length-1} passos (${dirsOf(p).join(', ')}) · células examinadas: ${st.done.length}${p.length-1===8?' · ótima ✔':' · NÃO é ótima (a ótima tem 8)'}`}
+ out.innerHTML=txt}
+document.getElementById('mini-alg').onchange=e=>{alg=e.target.value;k=0;draw()};
+document.getElementById('mini-next').onclick=()=>{k=Math.min(k+1,T3[alg].steps.length-1);draw()};
+document.getElementById('mini-prev').onclick=()=>{k=Math.max(k-1,0);draw()};
+document.getElementById('mini-end').onclick=()=>{k=T3[alg].steps.length-1;draw()};
+document.getElementById('mini-reset').onclick=()=>{k=0;draw()};
+window.__mini=T3;draw();
+})();
+
+/* ===== Lab 2: mapas reais ===== */
+const MAPS={"1":["bbbbbbbbbbbbbbbbbbbbbbbbbbbbb","brbfffffffffffbfffffffffbfffb","bfbfbbbbbbbfbfbbbbbfbbbfbfbfb","bfbfffbfffbfbfbfffffbfbfbfbfb","bfbbbfbfbbbfbfbfbbbbbfbfbfbfb","bfbfbfbfffbfbfffbfffffffbfbfb","bfbfbfbbbfbfbbbbbfbbbbbbbbbfb","bfbfffffbfbfbfffbfbfffffffbfb","bfbbbbbfbfbfbfbbbfbfbbbbbfbfb","bfffbfffffbfbfffbfbfbfffbfbfb","bbbfbbbbbbbfbbbfbfbfbfbfbfbfb","bfbfbfffffbfffbfffbfbfbfbfffb","bfbfbfbbbfbbbfbbbfbfbbbfbbbfb","bfffbfbfbfffbfffbfffbfffffbfb","bfbbbfbfbbbfbftfbbbbbfbbbbbfb","bfffffbfffbfbfbfbfffbfffffffb","bbbbbbbfbfbfbbbfbfbfbfbbbbbbb","bfffffbfbfffbfffbfbfffbfffffb","bfbbbbbfbbbbbfbbbfbbbbbfbfbbb","bfffffbfbfffffbfbfffbfffbfffb","bfbbbfbfbfbbbfbfbbbfbfbbbbbfb","bfffbfbfbfbfffbfffbfbfffffbfb","bbbfbfbfbfbfbbbfbbbfbfbbbbbfb","bfbfbfffbfbfbfffbfffbfbfffbfb","bfbfbbbbbbbfbbbfbfbbbfbfbfbfb","bfbfbfffffbfbfffbfbfffbfbfffb","bfbfbbbfbfbfbfbbbfbbbbbfbbbfb","bfffffffbfffbfffffffffffbfffb","bbbbbbbbbbbbbbbbbbbbbbbbbbbbb"],"2":["bbbbbbbbbbbbbbbbbbbbbbbbbbbbb","brffbfffffffffbfffbfffffffffb","bbbfbbbfbbbbbfbfbfbbbbbbbbbfb","bfbfffbfffbfbfffbfffffbfffffb","bfbbbfbfbfbfbbbbbbbbbfbfbbbfb","bfffffbfbfbfffbfffffbfffbfbfb","bfbbbbbbbfbfbfbfbfbbbbbbbfbfb","bfffffffffbfbfffbfffffffbfffb","bbbbbbbbbbbfbbbbbbbbbfbbbfbbb","bfffffbfffbfbfffffffbfffffbfb","bfbbbfbbbfbfbbbfbbbfbbbbbbbfb","bfbfffffffbfffbfffbfffffffffb","bfbbbbbbbbbbbfbfbfbfbbbbbbbbb","bfffffffffffbfbfbfbfbfffbfffb","bfbbbbbbbfbbbftfbfbbbfbfbfbfb","bfbfffbfffbfffbfbfbfffbfffbfb","bfbfbbbfbbbfbbbbbfbfbbbbbbbfb","bfbfffbfffbfffffbfffbfffffbfb","bfbbbfbbbfbbbbbfbbbfbbbfbfbfb","bfffffbfffffffbfffbfffffbfbfb","bbbbbbbfbfbbbbbbbfbbbbbbbbbfb","bfffbfffbfbfffffbfffffffffbfb","bfbfbfbbbfbfbbbfbbbbbbbbbfbfb","bfbfffbfffbfffbfffffffffbfffb","bfbbbbbbbbbbbfbbbbbfbbbbbbbfb","bfffbfffffffbfbfffbfffffffbfb","bfbfbfbbbbbfbfbbbfbbbbbbbfbfb","bfbfffffffbfffffffffffffbfffb","bbbbbbbbbbbbbbbbbbbbbbbbbbbbb"],"3":["bbbbbbbbbbbbbbbbbbbbbbbbbbbbb","brffffffffffbfffffffffffffbfb","bbbbbbbbbbbfbfbbbbbbbfbbbfbfb","bfffffffbfbfbfffbfffffbfffbfb","bfbfbbbfbfbfbbbbbfbbbbbbbfbfb","bfbfbfffffbfffffbfffffffbfffb","bfbfbbbbbbbbbbbfbfbbbbbfbbbbb","bfbfffffbfffffbfbfbfffffbfffb","bfbbbbbfbfbbbfbfbbbfbbbbbfbfb","bfbfffbfffbfbfbfffbfffffffbfb","bfbbbfbbbbbfbfbbbfbfbbbbbbbfb","bfffbfffffbfbfffffbfbfffffbfb","bbbfbfbfbfbfbbbbbbbfbfbbbfbfb","bfbfbfbfbfffbfffffbfbfffbfbfb","bfbfbbbfbbbfbbtfbfbfbbbfbfbfb","bfbfffffbfbfffbfbfffbfbfbfffb","bfbbbbbbbfbbbfbfbbbbbfbfbbbfb","bfffbfffffbfbfbfffffbfbfffbfb","bfbfbfbbbfbfbfbbbbbfbfbbbfbbb","bfbfffbfffffbfffbfbfffbfbfffb","bfbbbbbbbbbbbbbfbfbbbfbfbbbfb","bfffffffffffffbfbfffbfffffbfb","bfbbbbbbbbbfbbbfbfbbbfbbbbbfb","bfbfffbfffffbfffbfffffbfffffb","bfbfbfbfbbbbbfbbbbbbbbbfbbbbb","bfbfbfbfffffbfbfffffffbfffffb","bfbbbfbbbbbfbfbfbbbbbfbbbbbfb","bfffffffffbfffffbfffffffffffb","bbbbbbbbbbbbbbbbbbbbbbbbbbbbb"],"4":["bbbbbbbbbbbbbbbbbbbbbbbbbbbbb","brffffffffbfffffffffbfffffffb","bbbbbbbbbfbbbfbbbbbfbbbbbbbfb","bfffffffbfffbfffffbfbfffffffb","bbbbbfbfbbbfbfbbbfbfbfbbbbbfb","bfffffbfbfffbfbfffbfffbfffbfb","bfbbbbbfbfbbbbbfbbbbbbbfbfbfb","bfffbfffbfbfffffbfbfffffbfbfb","bbbfbfbbbfbfbbbbbfbfbbbfbbbfb","bfffbfffbfbfbfffffbfffbfffffb","bfbfbbbbbfbfbbbbbfbbbfbbbbbbb","bfbfbfffbfbfbfffffffbfbfffffb","bfbbbfbfbfbfbfbbbbbfbfbbbbbfb","bfbfffbfbfffbfffbfffbfffffbfb","bfbfbbbfbbbbbftfbfbbbbbbbfbfb","bfbfbfffffffbfbfbfffffbfffbfb","bfbfbfbbbbbbbfbfbbbbbbbfbbbfb","bfbfbfffffbfffbfffffffffbfffb","bfbfbbbbbfbfbbbbbbbbbbbbbfbbb","bfbfffbfbfffbfffffffffffffffb","bfbbbfbfbbbbbbbbbbbbbbbbbbbfb","bfffbfffffffffffbfffffffbfffb","bfbbbbbbbbbbbbbfbfbbbbbfbfbfb","bfffffffffbfffffbfffffbfffbfb","bbbbbfbfbbbfbbbbbbbbbfbbbbbbb","bfffffbfbfffbfffffffbfffffffb","bfbbbbbbbfbbbfbbbbbfbbbbbbbfb","bfffffffffffffbfffffffffffffb","bbbbbbbbbbbbbbbbbbbbbbbbbbbbb"],"5":["bbbbbbbbbbbbbbbbbbbbbbbbbbbbb","brbfffffffffffffffbfffffffffb","bfbbbbbfbbbbbbbbbfbfbfbbbbbfb","bfffffbfbfffffbfbfffbfbfffbfb","bbbbbfbfbfbbbfbfbbbbbfbfbbbfb","bfbfffbfffbfbfffffffbfbfffffb","bfbfbbbbbbbfbbbfbbbbbfbfbbbbb","bfbfffffbfbfffffbfffbfbfbfffb","bfbbbbbfbfbfbbbbbfbfbfbfbbbfb","bfffffffbfffbfffffbfffbfffffb","bfbbbbbbbfbbbfbbbbbbbbbbbbbfb","bfbfffbfffbfbfffffffffbfffbfb","bfbbbfbfbbbfbbbbbbbbbfbbbfbfb","bfffbfffffbfffffffffbfffbfffb","bbbfbbbbbfbbbftbbbbbbbbfbbbbb","bfbfffbfffffffbfffffffbfffffb","bfbbbfbbbbbbbfbfbbbbbfbbbbbfb","bfffbfffffbfffbfffbfffbfffffb","bfbbbbbbbfbbbbbbbfbbbfbfbbbfb","bfbfffffbfffffffbfffbfffbfbfb","bfbfbfbbbbbbbbbfbbbfbbbbbfbfb","bfffbfbfffffffbfffbfffffbfffb","bfbbbfbfbfbbbbbbbfbbbbbfbfbbb","bfffbfffbfffffffbfffffbfbfbfb","bbbfbbbbbbbbbbbfbbbbbfbfbfbfb","bfffbfffffffffbfbfffbfbfbfffb","bfbbbbbfbbbbbfbfbfbfbfbfbbbfb","bfffffffbfffffbfffbfffffbfffb","bbbbbbbbbbbbbbbbbbbbbbbbbbbbb"],"6":["bbbbbbbbbbbbbbbbbbbbbbbbbbbbb","brffbfffffffffffffbfffffffbfb","bbbfbbbbbfbbbbbfbbbfbbbfbfbfb","bfbfffffbfffffbfffbfffbfbfffb","bfbbbbbfbbbbbbbbbfbbbfbfbbbfb","bfffffbfbfffffffbfffbfbfffbfb","bbbbbfbfbfbbbbbfbfbfbfbbbfbbb","bfffffbfffbfbfffbfbfbfffbfffb","bfbbbbbbbbbfbfbbbfbfbbbfbbbfb","bfffbfffffffbfbfffbfffffbfffb","bbbfbfbbbbbfbfbbbbbfbbbbbfbfb","bfffbfbfffbfffbfffbfbfffbfbfb","bfbbbfbfbfbbbbbfbfbbbfbfbfbfb","bfffffbfbfffffffbfbfffbfbfbfb","bfbbbbbfbbbfbbtbbfbfbbbfbfbbb","bfbfffbfffbfbfbfffbfbfbfbfffb","bfbbbfbbbfbfbfbfbbbfbfbfbbbfb","bfffbfffbfbfbfffbfffbfbfbfffb","bbbfbfbbbfbfbfbbbbbfbfbfbfbfb","bfbfbfffffbfbfbfffffbfbfffbfb","bfbfbbbbbfbfbfbfbbbbbfbbbbbfb","bfffbfffbfbfbfffbfffffffbfffb","bfbbbfbfbbbfbbbbbfbbbfbfbfbbb","bfffbfbfbfffbfffffbfffbfbfbfb","bbbfbfbfbfbbbfbbbbbfbbbbbfbfb","bfffbfbfbfbfffbfffbfffffffbfb","bfbbbfbfbfbfbbbfbfbbbbbbbbbfb","bfffffbfffbfffffbfffffffffffb","bbbbbbbbbbbbbbbbbbbbbbbbbbbbb"],"7":["bbbbbbbbbbbbbbbbbbbbbbbbbbbbb","brbfbfffffffffffbfffbfffffffb","bfbfbfbbbbbfbbbfbbbfbfbbbbbfb","bfbfffbfffffbfffbfffbfffbfffb","bfbfbbbfbbbbbfbbbfbfbbbfbfbfb","bfbfbfffbfffffbfffbfbfffbfbfb","bfbbbfbbbbbbbfbfbbbbbfbbbfbfb","bfffbfffffffbfffbfffffffbfbfb","bbbfbbbbbfbfbbbbbfbbbbbbbfbfb","bfffbfffbfbfffbfffbfffbfffbfb","bfbbbfbfbbbfbfbfbbbfbfbfbbbbb","bfffffbfffbfbfffffffbfbfffffb","bbbbbbbbbfbfbbbbbbbbbbbfbbbfb","bfffffbfffbfbfffffffffbfbfffb","bfbfbbbfbbbfbftbbbbbbfbfbfbfb","bfbfffffbfffbfbfffbfbfbfbfbfb","bfbbbbbbbbbbbfbfbfbfbfbbbfbfb","bfbfffffffffbfbfbfbfbfbfffbfb","bfbfbbbfbbbfbfbfbfbfbfbfbbbfb","bfbfbfbfffbfffbfbfffbfffbfffb","bfbfbfbbbfbbbbbfbbbbbbbbbfbbb","bfbfffffbfffffbfbfffffffbfbfb","bfbbbfbbbbbbbfbfbfbbbbbfbfbfb","bfbfffbfffffffbfffbfffbfffbfb","bfbbbfbfbbbbbbbfbbbfbfbbbbbfb","bfffbfbfbfffbfffbfffbfffbfffb","bbbfbbbfbfbfbfbbbbbbbfbfbfbfb","bfffffffbfbfffffffffffbfffbfb","bbbbbbbbbbbbbbbbbbbbbbbbbbbbb"],"8":["bbbbbbbbbbbbbbbbbbbbbbbbbbbbb","brbfffffffffffffffffffffffffb","bfbfbbbbbbbbbbbbbbbbbbbbbfbfb","bfbfbfffffffffffbfffbfffbfbfb","bfbfbbbfbbbbbbbfbfbfbbbfbfbfb","bfbfffffbfffffbfbfbfffffbfbfb","bfbbbbbbbfbbbbbfbfbbbbbfbfbbb","bfffffbfbfffffffffbfffbfbfffb","bbbbbfbfbfbbbbbfbbbfbfbbbbbfb","bfffbfbfffbfffbfbfffbfffffbfb","bfbfbfbbbbbfbfbbbfbbbbbbbfbfb","bfbfbfbfffffbfffffbfffffbfffb","bfbbbfbfbbbbbbbbbbbbbfbfbbbfb","bfbfffbfbfbfffffffffbfbfbfffb","bfbfbbbfbfbfbftbbbbfbfbbbfbbb","bfbfbfffbfffbfbfffffffbfffbfb","bfbfbfbbbbbbbfbbbbbbbfbfbbbfb","bfffbfffbfffbfbfffbfffbfbfffb","bfbbbfbfbfbfbfbfbfbfbbbfbbbfb","bfbfffbfffbfbfffbfbfffbfffffb","bfbfbbbbbbbfbfbbbfbbbbbbbbbfb","bfbfffffbfffbfffbfffffffffbfb","bfbbbbbfbfbbbbbfbbbbbfbfbbbfb","bfffbfffbfbfffbfbfffbfbfbfffb","bbbfbfbbbfbbbfbfbbbfbfbbbfbbb","bfffbfffbfbfffbfffbfbfbfffbfb","bfbbbbbbbfbfbbbbbfbfbfbfbbbfb","bfffffffffbfffffffffbfffffffb","bbbbbbbbbbbbbbbbbbbbbbbbbbbbb"],"9":["bbbbbbbbbbbbbbbbbbbbbbbbbbbbb","brffffbfffbfffffffffffbfffffb","bbbbbfbfbfbfbbbfbbbbbfbbbfbbb","bfffbfbfbfffbfffbfffffffbfffb","bfbbbfbbbbbfbfbbbbbbbbbfbbbfb","bfbfffbfffbfbfffffffbfbfbfffb","bfbfbbbfbfbbbfbbbbbfbfbfbfbfb","bfffbfffbfffbfffffbfbfffffbfb","bfbbbbbfbbbfbbbbbfbfbbbbbbbfb","bfbfffffbfbfffbfffbfffffffbfb","bfbfbbbbbfbbbfbfbbbbbbbbbfbfb","bfffbfffffffffbfffffbfffbfbfb","bbbbbfbbbbbbbbbbbbbfbbbfbfbfb","bfffbfffbfffffffffbfffffbfbfb","bfbfbbbfbfbfbbtbbbbbbfbbbfbfb","bfbfbfffbfbfffffffbfffbfffbfb","bfbfbfbbbbbbbfbbbfbfbbbfbbbfb","bfbfbfffffffbfffbfbfbfffbfbfb","bfbbbbbbbbbfbbbfbfbfbfbbbfbfb","bfffffffffbfbfffbfffbfffbfffb","bfbbbfbbbfbfbbbbbbbfbbbfbfbbb","bfbfffbfbfbfffffffbfbfffbfffb","bbbfbbbfbfbbbbbbbfbfbfbbbbbfb","bfffbfffffffbfffbfbfbfbfffbfb","bfbbbbbfbbbbbfbfbfbfbfbbbfbfb","bfffffbfbfffffbfffbfbfffbfffb","bfbbbfbbbfbbbbbbbbbbbbbfbfbbb","bfffbfffffffffffffffffffbfffb","bbbbbbbbbbbbbbbbbbbbbbbbbbbbb"],"10":["bbbbbbbbbbbbbbbbbbbbbbbbbbbbb","brffffffffbfffbfffffffffffbfb","bbbbbbbbbfbbbfbfbbbbbfbbbfbfb","bfffbfffbfffbfffffbfffbfbfffb","bfbfbbbfbbbfbbbbbbbfbbbfbbbfb","bfbfffffbfbfffbfffbfbfffffbfb","bfbbbbbfbfbbbfbfbfbfbbbbbfbfb","bfbfffbfffbfbfffbfbfffffbfffb","bfbfbbbbbfbfbbbbbfbfbbbfbbbbb","bfbfbfffffffbfffffbfffbfbfffb","bfbfbfbbbbbbbfbbbbbbbbbfbfbfb","bfbfbfbfffbfffbfffffffbfffbfb","bfbfbfbfbbbfbbbbbbbfbfbfbbbfb","bfbfffffbfffbfffbfffbfbfbfffb","bfbbbbbbbfbbbftfbfbbbfbbbfbfb","bfffbfffbfffffbfffbfffbfffbfb","bfbfbfbfbbbbbbbbbbbfbbbfbbbfb","bfbfffbfffffffffffbfbfffbfbfb","bfbbbbbfbbbbbbbbbfbfbfbbbfbfb","bfbfbfffbfffffbfffbfbfffbfffb","bfbfbfbbbfbbbfbfbbbfbbbfbfbbb","bfbfbfffffbfbfbfffbfffbfbfbfb","bfbfbbbbbbbfbfbbbbbbbfbfbfbfb","bfffffffbfffbfffbfffffbfbfbfb","bbbbbbbfbbbfbbbfbfbbbbbfbfbfb","bfffffbfffbfffbfbfbfffffbfbfb","bfbbbbbbbfbbbfbfbfbbbbbfbfbfb","bfffffffffffffbfffffffffbfffb","bbbbbbbbbbbbbbbbbbbbbbbbbbbbb"]};
+(function(){
+const cv=document.getElementById('real-cv'),ctx=cv.getContext('2d'),sl=document.getElementById('real-slider'),out=document.getElementById('real-out'),selM=document.getElementById('real-map'),selMode=document.getElementById('real-mode'),play=document.getElementById('real-play');
+Object.keys(MAPS).forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent='Mapa '+n;selM.append(o)});
+function explore(g,stopEarly){const H=g.length,W=g[0].length;const s=findCh(g,'r');const known=g.map(r=>Array(W).fill('?'));
+ const sense=p=>{for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++){const c=g[p[0]+di][p[1]+dj];known[p[0]+di][p[1]+dj]=c==='r'?'f':c}};
+ sense(s);const vis=new Set([K(...s)]),st=[s],ev=[s];let tKnown=null;
+ while(st.length){if(stopEarly){if(!tKnown)tKnown=findCh(known.map(r=>r.join('')),'t');if(tKnown&&bfsGrid(v=>known[v[0]][v[1]],s,tKnown).path)break}
+  const cur=st[st.length-1];let nx=null;for(const[dl,dc]of MV){const v=[cur[0]+dl,cur[1]+dc];if(known[v[0]][v[1]]==='f'&&!vis.has(K(...v))){nx=v;break}}
+  if(nx){vis.add(K(...nx));st.push(nx);sense(nx);ev.push(nx)}else{st.pop();if(st.length)ev.push(st[st.length-1])}}
+ return ev}
+const cache={};
+function data(){const n=selM.value,m=selMode.value,key=n+m;if(cache[key])return cache[key];const g=MAPS[n],s=findCh(g,'r'),t=findCh(g,'t');let d;
+ const opt=bfsGrid(v=>g[v[0]][v[1]],s,t);
+ if(m==='p1')d={g,s,t,frames:opt.order,path:opt.path,opt:opt.path.length-1};
+ else{const ev=explore(g,m==='p2a');const H=g.length,W=g[0].length;const known=g.map(r=>Array(W).fill('?'));const sense=p=>{for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++){const c=g[p[0]+di][p[1]+dj];known[p[0]+di][p[1]+dj]=c==='r'?'f':c}};ev.forEach(sense);
+  const tk=findCh(known.map(r=>r.join('')),'t');const r=bfsGrid(v=>known[v[0]][v[1]],s,tk);d={g,s,t,frames:ev,path:r.path,opt:opt.path.length-1}}
+ return cache[key]=d}
+function draw(){const d=data(),m=selMode.value,k=+sl.value,g=d.g,H=g.length,W=g[0].length,cs=cv.width/W;const last=k===d.frames.length-1;
+ let known=null,visited=new Set();if(m!=='p1'){known=g.map(r=>Array(W).fill('?'));for(let i=0;i<=k;i++){const p=d.frames[i];visited.add(K(...p));for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++){const c=g[p[0]+di][p[1]+dj];known[p[0]+di][p[1]+dj]=c==='r'?'f':c}}}
+ else for(let i=0;i<=k;i++)visited.add(K(...d.frames[i]));
+ const path=last&&d.path?new Set(d.path.map(v=>K(...v))):new Set();const rob=m==='p1'?d.s:d.frames[k];
+ for(let i=0;i<H;i++)for(let j=0;j<W;j++){let c=known?known[i][j]:g[i][j];const kk=K(i,j);let f;
+  if(c==='?')f='#b9c4cb';else if(c==='b')f='#233548';else if(c==='t')f='#e64553';else if(path.has(kk))f='#8fd1b0';else if(visited.has(kk))f='#cfe6ee';else f='#ffffff';
+  if(i===rob[0]&&j===rob[1])f='#7287fd';ctx.fillStyle=f;ctx.fillRect(j*cs,i*cs,cs,cs);ctx.strokeStyle='rgba(35,53,72,.18)';ctx.strokeRect(j*cs+.5,i*cs+.5,cs-1,cs-1)}
+ let txt;const kn=known?known.flat().filter(c=>c!=='?').length:H*W;
+ if(m==='p1')txt=`<strong>Parte 1 · BFS</strong> · células examinadas: ${k+1} de ${d.frames.length} (de 392 livres)`+(last?`<br><strong>Rota ótima: ${d.opt} passos</strong> · começa com ${dirsOf(d.path).slice(0,4).join(', ')}…`:'');
+ else txt=`<strong>${m==='p2a'?'Parte 2 · até existir rota':'Parte 2 · exploração completa'}</strong> · movimentos: ${k} de ${d.frames.length-1} · células conhecidas: ${kn} de ${H*W} · robô em (${rob})`+(last?`<br><strong>Rota no mapa construído: ${d.path?d.path.length-1:'—'} passos</strong> · rota ótima com o mapa completo (Parte 1): ${d.opt} passos ${d.path&&d.path.length-1===d.opt?'✔ iguais':''}`:'');
+ out.innerHTML=txt}
+let timer=null;function stop(){clearInterval(timer);timer=null;play.textContent='▶ Animar'}
+function reset(){stop();const d=data();sl.max=d.frames.length-1;sl.value=0;draw()}
+selM.onchange=reset;selMode.onchange=reset;sl.oninput=()=>{stop();draw()};
+document.getElementById('real-end').onclick=()=>{stop();sl.value=sl.max;draw()};
+play.onclick=()=>{if(timer){stop();return}if(+sl.value>=+sl.max)sl.value=0;play.textContent='❚❚ Pausar';const stepN=Math.max(1,Math.round(sl.max/250));timer=setInterval(()=>{sl.value=Math.min(+sl.max,+sl.value+stepN);draw();if(+sl.value>=+sl.max)stop()},30)};
+window.__real={data,explore,sel:selM,mode:selMode,sl,draw,reset};reset();
+})();
+</script></body></html>
